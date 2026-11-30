@@ -771,6 +771,7 @@ components:
         netPnl: { type: string }
         averageR: { type: ["number", "null"] }
         averageWinningR: { type: ["number", "null"], description: Average realized R of closed trades with strictly positive recorded R; null when there are no winning trades. }
+        averageLosingR: { type: ["number", "null"], description: Signed average realized R of closed trades with strictly negative recorded R; null when there are no losing trades. }
         medianR: { type: ["number", "null"] }
         totalR: { type: number }
         profitFactor: { type: ["number", "null"], description: Null when no losses; see profitFactorInfinite }

@@ -21,6 +21,11 @@ export interface Metrics {
      * @nullable
      */
   averageWinningR?: number | null;
+  /**
+     * Signed average realized R of closed trades with strictly negative recorded R; null when there are no losing trades.
+     * @nullable
+     */
+  averageLosingR?: number | null;
   /** @nullable */
   medianR: number | null;
   totalR: number;

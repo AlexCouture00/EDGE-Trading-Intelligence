@@ -6,6 +6,7 @@ export function summarizeJournal(rows: Outcome[]) {
   const financial = summarize(rows);
   const measured = closed.filter(t => t.realizedR !== null);
   const winners = measured.filter(t => D(t.realizedR!).gt(0));
+  const losers = measured.filter(t => D(t.realizedR!).lt(0));
   const normalized = summarize(measured.map(t => ({ ...t, netPnl: t.realizedR })));
   const process = summarize(closed.map(t => ({ ...t, netPnl: "0" })));
   let streak = 0;
@@ -17,6 +18,7 @@ export function summarizeJournal(rows: Outcome[]) {
     ...financial,
     ...normalized,
     averageWinningR: winners.length ? winners.reduce((sum, t) => sum.plus(t.realizedR!), D()).div(winners.length).toNumber() : null,
+    averageLosingR: losers.length ? losers.reduce((sum, t) => sum.plus(t.realizedR!), D()).div(losers.length).toNumber() : null,
     totalTrades: closed.length,
     netPnl: financial.netPnl,
     maxDrawdown: financial.maxDrawdown,

@@ -68,3 +68,26 @@ test("average winning R is null without winners and uses decimal arithmetic", ()
   }
   assert.equal(summarizeJournal([row("0.1"), row("0.2")]).averageWinningR, 0.15);
 });
+
+test("average losing R includes only closed negative R, regardless of dollar results", () => {
+  const input = [
+    row("-1", "100"), row("-2", null, 2), row("4", "-100", 3),
+    row("0"), row(null, "-100"),
+    { ...row("-99"), status: "open" }, { ...row("-99"), status: "draft" },
+  ];
+  const snapshot = structuredClone(input);
+  const report = summarizeJournal(input);
+  assert.equal(report.averageLosingR, -1.5);
+  assert.equal(report.averageWinningR, 4);
+  assert.equal(report.averageR, 0.25);
+  assert.equal(report.totalR, 1);
+  assert.deepEqual(input, snapshot);
+});
+
+test("average losing R is null without losses and preserves decimal precision", () => {
+  for (const rows of [[], [row("1"), row("0"), row(null)], [{ ...row("-2"), status: "open" }]]) {
+    assert.equal(summarizeJournal(rows).averageLosingR, null);
+  }
+  assert.equal(summarizeJournal([row("-0.1"), row("-0.2")]).averageLosingR, -0.15);
+  assert.equal(summarizeJournal([row("-0.25")]).averageLosingR, -0.25);
+});
