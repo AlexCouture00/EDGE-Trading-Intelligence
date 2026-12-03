@@ -14,6 +14,46 @@ import { cn } from "@/lib/utils";
 import { useDateFormatter, useTimezone } from "@/lib/time";
 import { DayNoteEditor } from "@/components/day-note-editor";
 
+const COLS = "grid grid-cols-[repeat(7,minmax(0,1fr))_minmax(0,1.25fr)]";
+
+type WeekSummary = { key: string; days: Date[]; trades: number; measured: number; wins: number; losses: number; totalR: number | null; best: number | null; worst: number | null };
+
+/** Weekly performance over closed trades; win rate and W/L only count trades with a recorded R. */
+function weekStats(ts: Trade[]): Omit<WeekSummary, "key" | "days"> {
+  const rs = ts.filter((t) => t.status === "closed" && t.realizedR !== null).map((t) => Number(t.realizedR));
+  return {
+    trades: ts.length, measured: rs.length,
+    wins: rs.filter((r) => r > 0).length, losses: rs.filter((r) => r < 0).length,
+    totalR: totalRecordedR(ts),
+    best: rs.length ? Math.max(...rs) : null, worst: rs.length ? Math.min(...rs) : null,
+  };
+}
+
+function WeekCell({ week }: { week: WeekSummary }) {
+  const { totalR, trades, measured, wins, losses } = week;
+  const current = week.days.some((d) => isToday(d));
+  const label = `${format(week.days[0]!, "d MMM")} – ${format(week.days[6]!, "d MMM")}`;
+  const toneCls = totalR !== null && totalR > 0 ? "text-pos" : totalR !== null && totalR < 0 ? "text-neg" : "text-muted-foreground";
+  return (
+    <div className={cn("min-h-[84px] border-b border-card-border/70 p-2 flex flex-col bg-[hsl(217_90%_60%/.05)]", current && "bg-[hsl(217_90%_60%/.12)] ring-1 ring-inset ring-[hsl(217_90%_60%/.45)]")}
+      aria-label={`Week ${label}: ${trades} trades, ${rFmt(totalR)}`} data-testid={`week-summary-${week.key}`}>
+      <span className="text-[10px] text-muted-foreground truncate">{current ? "This week" : label}</span>
+      {trades > 0 ? (
+        <span className="mt-auto">
+          <span className={cn("block tabular-nums text-[15px] font-semibold leading-tight", toneCls)} data-testid={`week-total-r-${week.key}`}>{rFmt(totalR)}</span>
+          <span className="block text-[10px] text-muted-foreground">{trades} trade{trades > 1 ? "s" : ""} · {wins}W {losses}L</span>
+          {measured > 0 && (
+            <span className="mt-1 flex items-center gap-1.5">
+              <span className="h-1 flex-1 rounded-full bg-[hsl(var(--neg)/.35)] overflow-hidden"><span className="block h-full rounded-full bg-[hsl(var(--pos))]" style={{ width: `${(wins / measured) * 100}%` }} /></span>
+              <span className="text-[10px] tabular-nums text-muted-foreground">{Math.round((wins / measured) * 100)}%</span>
+            </span>
+          )}
+        </span>
+      ) : <span className="mt-auto text-[10px] text-muted-foreground/70">No trades</span>}
+    </div>
+  );
+}
+
 export default function CalendarPage() {
   const dt = useDateFormatter();
   const timezone = useTimezone();
@@ -40,6 +80,10 @@ export default function CalendarPage() {
   }, [q.data, by, timezone]);
 
   const days = eachDayOfInterval({ start: startOfWeek(month, { weekStartsOn: 1 }), end: endOfWeek(endOfMonth(month), { weekStartsOn: 1 }) });
+  const weeks = Array.from({ length: days.length / 7 }, (_, i) => {
+    const wd = days.slice(i * 7, i * 7 + 7);
+    return { key: format(wd[0]!, "yyyy-MM-dd"), days: wd, ...weekStats(wd.flatMap((d) => byDay.get(format(d, "yyyy-MM-dd")) ?? [])) };
+  });
   const noteRange = { from: format(days[0]!, "yyyy-MM-dd"), to: format(days[days.length - 1]!, "yyyy-MM-dd") };
   const notes = useListDayNotes(noteRange);
   const notesByDay = new Map((notes.data ?? []).map((n) => [n.day, n]));
@@ -84,9 +128,9 @@ export default function CalendarPage() {
       {q.error && <ErrorBlock error={q.error} retry={() => q.refetch()} />}
         <div className="grid gap-4 xl:grid-cols-[1fr_340px]">
           <div className="panel overflow-hidden rise">
-            <div className="grid grid-cols-7 border-b border-card-border">{["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].map((d) => <div key={d} className="eyebrow px-2 py-2">{d}</div>)}</div>
-            <div className="grid grid-cols-7">
-              {days.map((d) => {
+            <div className={cn(COLS, "border-b border-card-border")}>{["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].map((d) => <div key={d} className="eyebrow px-2 py-2">{d}</div>)}<div className="eyebrow px-2 py-2 bg-[hsl(217_90%_60%/.08)] text-[hsl(205_95%_78%)]">Week</div></div>
+            <div className={COLS}>
+              {weeks.flatMap((wk) => [...wk.days.map((d) => {
                 const k = format(d, "yyyy-MM-dd");
                 const ts = byDay.get(k) ?? [];
                 const net = totalRecordedR(ts);
@@ -106,7 +150,7 @@ export default function CalendarPage() {
                     {net !== null && <span className="h-px w-full mt-1.5" style={{ background: net >= 0 ? "hsl(var(--pos) / .5)" : "hsl(var(--neg) / .5)" }} />}
                   </button>
                 );
-              })}
+              }), <WeekCell key={`week-${wk.key}`} week={wk} />])}
             </div>
           </div>
           <Panel title={day ? format(new Date(day + "T00:00:00"), "EEEE, d MMMM") : "Day detail"} meta={day ? `By ${by} date` : undefined} bodyClass="p-0">
