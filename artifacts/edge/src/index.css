@@ -129,7 +129,7 @@
 
   --sidebar-primary-border: hsl(var(--sidebar-primary));
   --sidebar-accent-border: hsl(var(--sidebar-accent));
-  --primary-border: hsl(262 83% 60%);
+  --primary-border: hsl(220 85% 58%);
   --secondary-border: hsl(233 22% 22%);
   --muted-border: hsl(233 22% 20%);
   --accent-border: hsl(233 22% 22%);
@@ -287,8 +287,8 @@
 .stat-grid > :nth-child(5n+5) .stat-tile, .stat-grid > .stat-tile:nth-child(5n+5) { --tile: var(--chart-5); }
 .stat-icon { display: inline-flex; align-items: center; justify-content: center; height: 34px; width: 34px; border-radius: 999px; color: white; background: linear-gradient(135deg, hsl(var(--tile)), hsl(var(--tile) / .65)); box-shadow: 0 6px 16px -6px hsl(var(--tile) / .7); }
 .stat-dot { height: 8px; width: 8px; border-radius: 999px; background: hsl(var(--tile)); box-shadow: 0 0 0 3px hsl(var(--tile) / .18); flex-shrink: 0; }
-.brand-gradient { background: linear-gradient(135deg, hsl(262 83% 66%), hsl(290 80% 62%)); }
-.text-gradient { background: linear-gradient(90deg, hsl(262 90% 76%), hsl(300 85% 72%)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.brand-gradient { background: linear-gradient(135deg, hsl(232 88% 64%), hsl(199 92% 56%)); }
+.text-gradient { background: linear-gradient(90deg, hsl(228 95% 76%), hsl(195 95% 68%)); -webkit-background-clip: text; background-clip: text; color: transparent; }
 
 @keyframes rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 .rise { animation: rise .45s cubic-bezier(.2,.7,.2,1) both; }

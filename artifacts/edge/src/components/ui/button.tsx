@@ -11,7 +11,7 @@ const buttonVariants = cva(
       variant: {
         default:
           // @replit: no hover, and add primary border
-          'brand-gradient text-primary-foreground border border-primary-border shadow-[0_6px_18px_-8px_hsl(262_83%_60%/.8)]',
+          'brand-gradient text-primary-foreground border border-primary-border shadow-[0_6px_18px_-8px_hsl(215_90%_55%/.8)]',
         destructive:
           'bg-destructive text-destructive-foreground shadow-sm border-destructive-border',
         outline:

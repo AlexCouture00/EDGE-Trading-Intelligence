@@ -114,7 +114,7 @@ export function ErrorBlock({ error, retry }: { error: unknown; retry?: () => voi
 export function Empty({ title, body, action, icon }: { title: string; body: ReactNode; action?: ReactNode; icon?: ReactNode }) {
   return (
     <div className="flex flex-col items-center text-center py-12 px-6 grid-bg rounded-xl" data-testid="status-empty">
-      <div className="h-12 w-12 rounded-full brand-gradient flex items-center justify-center text-white mb-4 shadow-[0_8px_24px_-8px_hsl(262_83%_60%/.7)]">
+      <div className="h-12 w-12 rounded-full brand-gradient flex items-center justify-center text-white mb-4 shadow-[0_8px_24px_-8px_hsl(215_90%_55%/.7)]">
         {icon ?? <span className="num text-xs">0</span>}
       </div>
       <div className="text-sm font-medium">{title}</div>
