@@ -79,7 +79,7 @@ export default function CalendarPage() {
     return m;
   }, [q.data, by, timezone]);
 
-  const days = eachDayOfInterval({ start: startOfWeek(month, { weekStartsOn: 1 }), end: endOfWeek(endOfMonth(month), { weekStartsOn: 1 }) });
+  const days = eachDayOfInterval({ start: startOfWeek(month, { weekStartsOn: 0 }), end: endOfWeek(endOfMonth(month), { weekStartsOn: 0 }) });
   const weeks = Array.from({ length: days.length / 7 }, (_, i) => {
     const wd = days.slice(i * 7, i * 7 + 7);
     return { key: format(wd[0]!, "yyyy-MM-dd"), days: wd, ...weekStats(wd.flatMap((d) => byDay.get(format(d, "yyyy-MM-dd")) ?? [])) };
@@ -128,7 +128,7 @@ export default function CalendarPage() {
       {q.error && <ErrorBlock error={q.error} retry={() => q.refetch()} />}
         <div className="grid gap-4 xl:grid-cols-[1fr_340px]">
           <div className="panel overflow-hidden rise">
-            <div className={cn(COLS, "border-b border-card-border")}>{["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].map((d) => <div key={d} className="eyebrow px-2 py-2">{d}</div>)}<div className="eyebrow px-2 py-2 bg-[hsl(217_90%_60%/.08)] text-[hsl(205_95%_78%)]">Week</div></div>
+            <div className={cn(COLS, "border-b border-card-border")}>{["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].map((d) => <div key={d} className="eyebrow px-2 py-2">{d}</div>)}<div className="eyebrow px-2 py-2 bg-[hsl(217_90%_60%/.08)] text-[hsl(205_95%_78%)]">Week</div></div>
             <div className={COLS}>
               {weeks.flatMap((wk) => [...wk.days.map((d) => {
                 const k = format(d, "yyyy-MM-dd");
