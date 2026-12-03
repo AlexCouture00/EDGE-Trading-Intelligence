@@ -67,7 +67,7 @@
   --radius-xl: calc(var(--radius) + 4px);
 }
 
-/* EDGE: violet / midnight palette, identical in :root and .dark */
+/* EDGE: blue / midnight palette, identical in :root and .dark */
 :root, .dark {
   --button-outline: rgba(255, 255, 255, 0.08);
   --badge-outline: rgba(255, 255, 255, 0.06);
@@ -84,15 +84,15 @@
   --sidebar: 233 30% 10%;
   --sidebar-foreground: 230 20% 86%;
   --sidebar-border: 233 22% 15%;
-  --sidebar-primary: 262 83% 66%;
+  --sidebar-primary: 217 90% 60%;
   --sidebar-primary-foreground: 0 0% 100%;
   --sidebar-accent: 233 24% 16%;
   --sidebar-accent-foreground: 230 30% 96%;
-  --sidebar-ring: 262 83% 66%;
+  --sidebar-ring: 217 90% 60%;
   --popover: 233 28% 13%;
   --popover-foreground: 230 30% 96%;
   --popover-border: 233 22% 22%;
-  --primary: 262 83% 66%;
+  --primary: 217 90% 60%;
   --primary-foreground: 0 0% 100%;
   --secondary: 233 24% 17%;
   --secondary-foreground: 230 25% 92%;
@@ -103,15 +103,15 @@
   --destructive: 350 80% 58%;
   --destructive-foreground: 0 0% 100%;
   --input: 233 22% 22%;
-  --ring: 262 83% 66%;
-  --chart-1: 262 83% 68%;
+  --ring: 217 90% 60%;
+  --chart-1: 222 90% 66%;
   --chart-2: 190 85% 58%;
   --chart-3: 330 80% 66%;
   --chart-4: 38 92% 62%;
   --chart-5: 152 60% 52%;
   --pos: 152 62% 52%;
   --neg: 350 85% 66%;
-  --signal: 262 90% 74%;
+  --signal: 210 95% 68%;
   --caution: 38 92% 62%;
   --app-font-sans: 'Geist', ui-sans-serif, system-ui, sans-serif;
   --app-font-serif: Georgia, serif;
@@ -129,7 +129,7 @@
 
   --sidebar-primary-border: hsl(var(--sidebar-primary));
   --sidebar-accent-border: hsl(var(--sidebar-accent));
-  --primary-border: hsl(262 83% 60%);
+  --primary-border: hsl(220 85% 58%);
   --secondary-border: hsl(233 22% 22%);
   --muted-border: hsl(233 22% 20%);
   --accent-border: hsl(233 22% 22%);
@@ -144,7 +144,7 @@
   body {
     @apply font-sans antialiased bg-background text-foreground;
     background-image:
-      radial-gradient(1200px 600px at 85% -10%, hsl(262 83% 60% / .10), transparent 60%),
+      radial-gradient(1200px 600px at 85% -10%, hsl(217 90% 60% / .10), transparent 60%),
       radial-gradient(900px 500px at -10% 110%, hsl(200 90% 55% / .06), transparent 60%);
     background-attachment: fixed;
     font-feature-settings: "ss01", "cv11";
@@ -274,9 +274,9 @@
 .text-caution { color: hsl(var(--caution)); }
 .eyebrow { font-size: 11px; font-weight: 500; letter-spacing: .02em; color: hsl(var(--muted-foreground)); }
 .panel { background: linear-gradient(180deg, hsl(233 28% 13%), hsl(233 28% 11.5%)); border: 1px solid hsl(var(--card-border)); border-radius: calc(var(--radius) + 4px); box-shadow: var(--shadow); }
-.grid-bg { background-image: radial-gradient(hsl(262 83% 70% / .10) 1px, transparent 1px); background-size: 18px 18px; }
+.grid-bg { background-image: radial-gradient(hsl(212 83% 70% / .10) 1px, transparent 1px); background-size: 18px 18px; }
 .row-hover { transition: background-color .12s ease; }
-.row-hover:hover { background: hsl(262 83% 70% / .06); }
+.row-hover:hover { background: hsl(212 83% 70% / .06); }
 
 /* Stat tiles: accent colour cycles through the palette */
 .stat-tile { --tile: var(--chart-1); position: relative; background: hsl(233 26% 15.5%); border: 1px solid hsl(233 22% 19%); border-radius: var(--radius); transition: transform .15s ease, border-color .15s ease; }
@@ -287,8 +287,8 @@
 .stat-grid > :nth-child(5n+5) .stat-tile, .stat-grid > .stat-tile:nth-child(5n+5) { --tile: var(--chart-5); }
 .stat-icon { display: inline-flex; align-items: center; justify-content: center; height: 34px; width: 34px; border-radius: 999px; color: white; background: linear-gradient(135deg, hsl(var(--tile)), hsl(var(--tile) / .65)); box-shadow: 0 6px 16px -6px hsl(var(--tile) / .7); }
 .stat-dot { height: 8px; width: 8px; border-radius: 999px; background: hsl(var(--tile)); box-shadow: 0 0 0 3px hsl(var(--tile) / .18); flex-shrink: 0; }
-.brand-gradient { background: linear-gradient(135deg, hsl(262 83% 66%), hsl(290 80% 62%)); }
-.text-gradient { background: linear-gradient(90deg, hsl(262 90% 76%), hsl(300 85% 72%)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.brand-gradient { background: linear-gradient(135deg, hsl(232 88% 64%), hsl(199 92% 56%)); }
+.text-gradient { background: linear-gradient(90deg, hsl(228 95% 76%), hsl(195 95% 68%)); -webkit-background-clip: text; background-clip: text; color: transparent; }
 
 @keyframes rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 .rise { animation: rise .45s cubic-bezier(.2,.7,.2,1) both; }

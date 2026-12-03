@@ -30,7 +30,7 @@ const NAV = [
 function Mark() {
   return (
     <Link href="/" className="flex items-center gap-2.5 px-2" data-testid="link-home">
-      <svg viewBox="0 0 32 32" className="h-8 w-8 drop-shadow-[0_6px_14px_hsl(262_83%_55%/.55)]"><defs><linearGradient id="mark-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stopColor="hsl(255 85% 66%)" /><stop offset="100%" stopColor="hsl(295 80% 62%)" /></linearGradient></defs><rect width="32" height="32" rx="9" fill="url(#mark-g)" /><path d="M9 22 L15 10 L18 17 L23 12" stroke="white" strokeWidth="2.4" fill="none" strokeLinecap="round" strokeLinejoin="round" /></svg>
+      <svg viewBox="0 0 32 32" className="h-8 w-8 drop-shadow-[0_6px_14px_hsl(215_90%_55%/.55)]"><defs><linearGradient id="mark-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stopColor="hsl(232 88% 64%)" /><stop offset="100%" stopColor="hsl(199 92% 56%)" /></linearGradient></defs><rect width="32" height="32" rx="9" fill="url(#mark-g)" /><path d="M9 22 L15 10 L18 17 L23 12" stroke="white" strokeWidth="2.4" fill="none" strokeLinecap="round" strokeLinejoin="round" /></svg>
       <div className="leading-none">
         <div className="text-[17px] font-bold tracking-[0.12em] text-gradient">EDGE</div>
         <div className="text-[9.5px] font-medium tracking-[0.14em] text-muted-foreground mt-1">TRADING INTELLIGENCE</div>
@@ -45,7 +45,7 @@ function Nav({ onNav }: { onNav?: () => void }) {
   return (
     <nav className="flex flex-col gap-5 mt-7">
       {canWrite && (
-        <Link href="/trades/new" onClick={onNav} className="mx-1 flex items-center justify-center rounded-xl brand-gradient text-white px-3 h-10 text-[13px] font-semibold shadow-[0_8px_20px_-8px_hsl(262_83%_60%/.8)] transition-transform hover:brightness-110 active:scale-[.98]" data-testid="link-new-trade">
+        <Link href="/trades/new" onClick={onNav} className="mx-1 flex items-center justify-center rounded-xl brand-gradient text-white px-3 h-10 text-[13px] font-semibold shadow-[0_8px_20px_-8px_hsl(215_90%_55%/.8)] transition-transform hover:brightness-110 active:scale-[.98]" data-testid="link-new-trade">
           <span className="flex items-center gap-2"><Plus className="h-4 w-4" /> Log trade</span>
         </Link>
       )}
@@ -57,7 +57,7 @@ function Nav({ onNav }: { onNav?: () => void }) {
             const Icon = it.icon;
             return (
               <Link key={it.href} href={it.href} onClick={onNav}
-                className={cn("group relative flex items-center gap-3 mx-1 mb-0.5 px-3 h-10 rounded-xl text-[13.5px] transition-all", active ? "brand-gradient text-white font-medium shadow-[0_8px_20px_-10px_hsl(262_83%_60%/.9)]" : "text-sidebar-foreground/75 hover:text-foreground hover:bg-sidebar-accent")}
+                className={cn("group relative flex items-center gap-3 mx-1 mb-0.5 px-3 h-10 rounded-xl text-[13.5px] transition-all", active ? "brand-gradient text-white font-medium shadow-[0_8px_20px_-10px_hsl(215_90%_55%/.9)]" : "text-sidebar-foreground/75 hover:text-foreground hover:bg-sidebar-accent")}
                 data-testid={`link-nav-${it.label.toLowerCase()}`}>
                 <Icon className={cn("h-[17px] w-[17px]", active ? "opacity-100" : "opacity-75 group-hover:opacity-100")} strokeWidth={1.8} />
                 {it.label}

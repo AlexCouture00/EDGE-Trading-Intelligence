@@ -15,7 +15,7 @@ export function PageHeader({ eyebrow, title, sub, actions }: { eyebrow: string; 
   return (
     <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between pb-5 rise">
       <div className="min-w-0">
-        <div className="mb-2 inline-flex items-center gap-1.5 rounded-full border border-[hsl(262_83%_66%/.3)] bg-[hsl(262_83%_66%/.1)] px-2.5 py-0.5 text-[11px] font-medium text-[hsl(262_90%_80%)]">{eyebrow}</div>
+        <div className="mb-2 inline-flex items-center gap-1.5 rounded-full border border-[hsl(217_90%_60%/.3)] bg-[hsl(217_90%_60%/.1)] px-2.5 py-0.5 text-[11px] font-medium text-[hsl(205_95%_78%)]">{eyebrow}</div>
         <h1 className="text-[28px] leading-tight font-semibold tracking-[-0.02em]" data-testid="text-page-title">{title}</h1>
         {sub && <p className="mt-1.5 text-sm text-muted-foreground max-w-2xl">{sub}</p>}
       </div>
@@ -114,7 +114,7 @@ export function ErrorBlock({ error, retry }: { error: unknown; retry?: () => voi
 export function Empty({ title, body, action, icon }: { title: string; body: ReactNode; action?: ReactNode; icon?: ReactNode }) {
   return (
     <div className="flex flex-col items-center text-center py-12 px-6 grid-bg rounded-xl" data-testid="status-empty">
-      <div className="h-12 w-12 rounded-full brand-gradient flex items-center justify-center text-white mb-4 shadow-[0_8px_24px_-8px_hsl(262_83%_60%/.7)]">
+      <div className="h-12 w-12 rounded-full brand-gradient flex items-center justify-center text-white mb-4 shadow-[0_8px_24px_-8px_hsl(215_90%_55%/.7)]">
         {icon ?? <span className="num text-xs">0</span>}
       </div>
       <div className="text-sm font-medium">{title}</div>

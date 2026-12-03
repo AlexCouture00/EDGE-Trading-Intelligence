@@ -56,7 +56,7 @@ export function Accounts({ p }: { p: Portfolio }) {
                   const s = accountSnapshot(p, a.id);
                   const payoutPending = p.payouts.some((x) => x.accountId === a.id && (x.status === "requested" || x.status === "approved"));
                   return (
-                    <tr key={a.id} onClick={() => setSelected(a.id)} className={cn("border-b border-card-border/60 last:border-0 row-hover cursor-pointer", current?.id === a.id && "bg-[hsl(262_83%_70%/.08)]")} data-testid={`row-account-${a.id}`}>
+                    <tr key={a.id} onClick={() => setSelected(a.id)} className={cn("border-b border-card-border/60 last:border-0 row-hover cursor-pointer", current?.id === a.id && "bg-[hsl(212_83%_70%/.08)]")} data-testid={`row-account-${a.id}`}>
                       <td className="px-4 py-2.5"><div className="font-medium">{a.name}</div><div className="text-[11px] text-muted-foreground">{firmName(a.firmId)} · {a.marketType}{a.phase ? ` · ${a.phase}` : ""}</div></td>
                       <td className="px-3 py-2.5"><div className="flex gap-1 flex-wrap"><Pill tone={statusTone(a.status)}>{ACCOUNT_STATUS[a.status]}</Pill>{payoutPending && <Pill tone="caution">Payout pending</Pill>}</div></td>
                       <td className="px-3 py-2.5 text-right num">{money(a.nominalSize, a.currency)}</td>
@@ -156,7 +156,7 @@ function BalancePanel({ p, account, onAdd, onFix }: { p: Portfolio; account: Pro
             <XAxis type="number" dataKey="t" scale="time" domain={["dataMin", "dataMax"]} tickFormatter={(t: number) => balanceDateLabel(new Date(t).toISOString().slice(0, 10))} tick={axisTick} stroke="hsl(233 20% 22%)" />
             <YAxis type="number" domain={["auto", "auto"]} tickFormatter={(v: number) => money(v, cur, { compact: true })} tick={axisTick} stroke="hsl(233 20% 22%)" width={64} />
             <RTooltip contentStyle={tipStyle} labelFormatter={(t: number) => balanceDateLabel(new Date(t).toISOString().slice(0, 10))} formatter={(v: number) => [money(v, cur), "Recorded balance"]} />
-            <Line type="stepAfter" dataKey="v" stroke="#9B7BF7" strokeWidth={1.8} dot={points.length < 12} isAnimationActive={false} />
+            <Line type="stepAfter" dataKey="v" stroke="#4F8BF5" strokeWidth={1.8} dot={points.length < 12} isAnimationActive={false} />
           </LineChart>
         </ResponsiveContainer>
       ) : <ChartEmpty>No snapshots yet. The chart starts at the starting balance once you record the first update. Values between snapshots are not interpolated.</ChartEmpty>}
