@@ -56,7 +56,7 @@ export function Accounts({ p }: { p: Portfolio }) {
                   const s = accountSnapshot(p, a.id);
                   const payoutPending = p.payouts.some((x) => x.accountId === a.id && (x.status === "requested" || x.status === "approved"));
                   return (
-                    <tr key={a.id} onClick={() => setSelected(a.id)} className={cn("border-b border-card-border/60 last:border-0 row-hover cursor-pointer", current?.id === a.id && "bg-[hsl(262_83%_70%/.08)]")} data-testid={`row-account-${a.id}`}>
+                    <tr key={a.id} onClick={() => setSelected(a.id)} className={cn("border-b border-card-border/60 last:border-0 row-hover cursor-pointer", current?.id === a.id && "bg-[hsl(212_83%_70%/.08)]")} data-testid={`row-account-${a.id}`}>
                       <td className="px-4 py-2.5"><div className="font-medium">{a.name}</div><div className="text-[11px] text-muted-foreground">{firmName(a.firmId)} · {a.marketType}{a.phase ? ` · ${a.phase}` : ""}</div></td>
                       <td className="px-3 py-2.5"><div className="flex gap-1 flex-wrap"><Pill tone={statusTone(a.status)}>{ACCOUNT_STATUS[a.status]}</Pill>{payoutPending && <Pill tone="caution">Payout pending</Pill>}</div></td>
                       <td className="px-3 py-2.5 text-right num">{money(a.nominalSize, a.currency)}</td>
