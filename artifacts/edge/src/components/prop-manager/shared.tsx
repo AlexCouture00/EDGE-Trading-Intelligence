@@ -210,5 +210,5 @@ export function ConfirmDelete({ open, onClose, what, onConfirm, description, con
 export function ChartEmpty({ children }: { children: ReactNode }) {
   return <div className="h-[220px] grid-bg rounded-md flex items-center justify-center text-center px-6 text-[12.5px] text-muted-foreground">{children}</div>;
 }
-export const axisTick = { fill: "hsl(220 5% 56%)", fontSize: 11, fontFamily: "Geist Mono, monospace" };
-export const tipStyle = { background: "hsl(220 7% 10%)", border: "1px solid hsl(220 6% 18%)", borderRadius: 6, fontSize: 12 };
+export const axisTick = { fill: "hsl(230 14% 62%)", fontSize: 11, fontFamily: "Geist Mono, monospace" };
+export const tipStyle = { background: "hsl(233 28% 13%)", border: "1px solid hsl(233 20% 22%)", borderRadius: 10, fontSize: 12 };

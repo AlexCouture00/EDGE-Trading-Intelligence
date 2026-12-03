@@ -10,7 +10,7 @@ import { monthLabel } from "@/lib/month-label";
 import { ACCOUNT_STATUS, ChartEmpty, MARKETS, Sel, axisTick, tipStyle } from "./shared";
 
 const ALL = "__all";
-const C = { cyan: "#61A9BD", red: "#D8524F", green: "#44986D", grey: "#979797", blue: "#1F74AD", orange: "#E98E2E" };
+const C = { cyan: "#9B7BF7", red: "#F0607E", green: "#34C98A", grey: "#8C92B0", blue: "#38BDF8", orange: "#F5A524" };
 
 export function Overview({ p }: { p: Portfolio }) {
   const currencies = useMemo(() => [...new Set(["USD", ...p.accounts.map((a) => a.currency), ...p.expenses.map((e) => e.currency)])].sort(), [p]);
@@ -78,10 +78,10 @@ export function Overview({ p }: { p: Portfolio }) {
           {allocation.length ? (
             <ResponsiveContainer width="100%" height={Math.max(160, allocation.length * 40)}>
               <BarChart data={allocation} layout="vertical" margin={{ left: 8, right: 16 }}>
-                <CartesianGrid horizontal={false} stroke="hsl(220 6% 14%)" />
-                <XAxis type="number" domain={[0, "auto"]} tickFormatter={fmtAxis} tick={axisTick} stroke="hsl(220 6% 18%)" />
-                <YAxis type="category" dataKey="name" width={110} tick={axisTick} stroke="hsl(220 6% 18%)" />
-                <RTooltip contentStyle={tipStyle} cursor={{ fill: "hsl(220 6% 100% / .03)" }} formatter={(v: number) => [money(v, currency), "Nominal allocation"]} />
+                <CartesianGrid horizontal={false} stroke="hsl(233 22% 17%)" />
+                <XAxis type="number" domain={[0, "auto"]} tickFormatter={fmtAxis} tick={axisTick} stroke="hsl(233 20% 22%)" />
+                <YAxis type="category" dataKey="name" width={110} tick={axisTick} stroke="hsl(233 20% 22%)" />
+                <RTooltip contentStyle={tipStyle} cursor={{ fill: "hsl(262 83% 70% / .06)" }} formatter={(v: number) => [money(v, currency), "Nominal allocation"]} />
                 <Bar dataKey="value" fill={C.cyan} radius={[0, 3, 3, 0]} />
               </BarChart>
             </ResponsiveContainer>
@@ -91,10 +91,10 @@ export function Overview({ p }: { p: Portfolio }) {
           {split.some((x) => x.value > 0) ? (
             <ResponsiveContainer width="100%" height={220}>
               <BarChart data={split}>
-                <CartesianGrid vertical={false} stroke="hsl(220 6% 14%)" />
-                <XAxis type="category" dataKey="name" tick={axisTick} stroke="hsl(220 6% 18%)" />
-                <YAxis type="number" domain={[0, "auto"]} tickFormatter={fmtAxis} tick={axisTick} stroke="hsl(220 6% 18%)" width={64} />
-                <RTooltip contentStyle={tipStyle} cursor={{ fill: "hsl(220 6% 100% / .03)" }} formatter={(v: number) => [money(v, currency), "Nominal allocation"]} />
+                <CartesianGrid vertical={false} stroke="hsl(233 22% 17%)" />
+                <XAxis type="category" dataKey="name" tick={axisTick} stroke="hsl(233 20% 22%)" />
+                <YAxis type="number" domain={[0, "auto"]} tickFormatter={fmtAxis} tick={axisTick} stroke="hsl(233 20% 22%)" width={64} />
+                <RTooltip contentStyle={tipStyle} cursor={{ fill: "hsl(262 83% 70% / .06)" }} formatter={(v: number) => [money(v, currency), "Nominal allocation"]} />
                 <Bar dataKey="value" fill={C.cyan} radius={[3, 3, 0, 0]} maxBarSize={80} />
               </BarChart>
             </ResponsiveContainer>
@@ -104,10 +104,10 @@ export function Overview({ p }: { p: Portfolio }) {
           {monthly.length ? (
             <ResponsiveContainer width="100%" height={240}>
               <BarChart data={monthly}>
-                <CartesianGrid vertical={false} stroke="hsl(220 6% 14%)" />
-                <XAxis type="category" dataKey="month" tick={axisTick} stroke="hsl(220 6% 18%)" />
-                <YAxis type="number" domain={[0, "auto"]} tickFormatter={fmtAxis} tick={axisTick} stroke="hsl(220 6% 18%)" width={64} />
-                <RTooltip contentStyle={tipStyle} cursor={{ fill: "hsl(220 6% 100% / .03)" }} formatter={(v: number, n: string) => [money(v, currency), n]} />
+                <CartesianGrid vertical={false} stroke="hsl(233 22% 17%)" />
+                <XAxis type="category" dataKey="month" tick={axisTick} stroke="hsl(233 20% 22%)" />
+                <YAxis type="number" domain={[0, "auto"]} tickFormatter={fmtAxis} tick={axisTick} stroke="hsl(233 20% 22%)" width={64} />
+                <RTooltip contentStyle={tipStyle} cursor={{ fill: "hsl(262 83% 70% / .06)" }} formatter={(v: number, n: string) => [money(v, currency), n]} />
                 <Bar dataKey="Expenses" fill={C.red} radius={[3, 3, 0, 0]} />
                 <Bar dataKey="Payouts" fill={C.green} radius={[3, 3, 0, 0]} />
               </BarChart>
@@ -118,9 +118,9 @@ export function Overview({ p }: { p: Portfolio }) {
           {monthly.length ? (
             <ResponsiveContainer width="100%" height={240}>
               <LineChart data={monthly}>
-                <CartesianGrid vertical={false} stroke="hsl(220 6% 14%)" />
-                <XAxis type="category" dataKey="month" tick={axisTick} stroke="hsl(220 6% 18%)" />
-                <YAxis type="number" tickFormatter={fmtAxis} tick={axisTick} stroke="hsl(220 6% 18%)" width={64} />
+                <CartesianGrid vertical={false} stroke="hsl(233 22% 17%)" />
+                <XAxis type="category" dataKey="month" tick={axisTick} stroke="hsl(233 20% 22%)" />
+                <YAxis type="number" tickFormatter={fmtAxis} tick={axisTick} stroke="hsl(233 20% 22%)" width={64} />
                 <RTooltip contentStyle={tipStyle} formatter={(v: number) => [money(v, currency, { signed: true }), "Cumulative net"]} />
                 <Line type="stepAfter" dataKey="cumulative" stroke={C.cyan} strokeWidth={1.8} dot={monthly.length < 10} />
               </LineChart>
@@ -131,10 +131,10 @@ export function Overview({ p }: { p: Portfolio }) {
           {statuses.length ? (
             <ResponsiveContainer width="100%" height={220}>
               <BarChart data={statuses}>
-                <CartesianGrid vertical={false} stroke="hsl(220 6% 14%)" />
-                <XAxis type="category" dataKey="name" tick={axisTick} stroke="hsl(220 6% 18%)" />
-                <YAxis type="number" domain={[0, "auto"]} allowDecimals={false} tick={axisTick} stroke="hsl(220 6% 18%)" width={36} />
-                <RTooltip contentStyle={tipStyle} cursor={{ fill: "hsl(220 6% 100% / .03)" }} formatter={(v: number) => [v, "Accounts"]} />
+                <CartesianGrid vertical={false} stroke="hsl(233 22% 17%)" />
+                <XAxis type="category" dataKey="name" tick={axisTick} stroke="hsl(233 20% 22%)" />
+                <YAxis type="number" domain={[0, "auto"]} allowDecimals={false} tick={axisTick} stroke="hsl(233 20% 22%)" width={36} />
+                <RTooltip contentStyle={tipStyle} cursor={{ fill: "hsl(262 83% 70% / .06)" }} formatter={(v: number) => [v, "Accounts"]} />
                 <Bar dataKey="value" fill={C.cyan} radius={[3, 3, 0, 0]} maxBarSize={64} />
               </BarChart>
             </ResponsiveContainer>

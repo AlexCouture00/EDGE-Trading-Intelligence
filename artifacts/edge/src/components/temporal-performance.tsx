@@ -59,7 +59,7 @@ function Heatmap({ cells, days }: { cells: DaySessionMetrics[]; days: Map<string
           <span className="ml-1 inline-flex items-center gap-1"><span className="h-2.5 w-2.5 rounded-sm border border-dashed border-border" /> no trades</span>
         </div>
       </div>
-      <div className="overflow-x-auto -mx-4 px-4">
+      <div className="overflow-x-auto -mx-5 px-5">
         <table className="border-separate border-spacing-1 text-[11.5px]" style={{ minWidth: 120 + sessions.length * 92 }}>
           <caption className="sr-only">Day of week by recorded session, colored by {metric === "avg" ? "average winning R" : "total R"}</caption>
           <thead>

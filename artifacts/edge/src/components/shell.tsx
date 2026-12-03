@@ -30,10 +30,10 @@ const NAV = [
 function Mark() {
   return (
     <Link href="/" className="flex items-center gap-2.5 px-2" data-testid="link-home">
-      <svg viewBox="0 0 32 32" className="h-7 w-7"><rect width="32" height="32" rx="7" fill="hsl(220 7% 12%)" stroke="hsl(220 6% 20%)" /><path d="M9 22 L15 10 L18 17 L23 12" stroke="hsl(40 12% 94%)" strokeWidth="2.2" fill="none" strokeLinecap="round" strokeLinejoin="round" /></svg>
+      <svg viewBox="0 0 32 32" className="h-8 w-8 drop-shadow-[0_6px_14px_hsl(262_83%_55%/.55)]"><defs><linearGradient id="mark-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stopColor="hsl(255 85% 66%)" /><stop offset="100%" stopColor="hsl(295 80% 62%)" /></linearGradient></defs><rect width="32" height="32" rx="9" fill="url(#mark-g)" /><path d="M9 22 L15 10 L18 17 L23 12" stroke="white" strokeWidth="2.4" fill="none" strokeLinecap="round" strokeLinejoin="round" /></svg>
       <div className="leading-none">
-        <div className="text-[15px] font-semibold tracking-[0.18em]">EDGE</div>
-        <div className="text-[9.5px] font-mono tracking-[0.16em] text-muted-foreground mt-1">TRADING INTELLIGENCE</div>
+        <div className="text-[17px] font-bold tracking-[0.12em] text-gradient">EDGE</div>
+        <div className="text-[9.5px] font-medium tracking-[0.14em] text-muted-foreground mt-1">TRADING INTELLIGENCE</div>
       </div>
     </Link>
   );
@@ -43,24 +43,23 @@ function Nav({ onNav }: { onNav?: () => void }) {
   const [loc] = useLocation();
   const { canWrite } = useMode();
   return (
-    <nav className="flex flex-col gap-5 mt-6">
+    <nav className="flex flex-col gap-5 mt-7">
       {canWrite && (
-        <Link href="/trades/new" onClick={onNav} className="mx-1 flex items-center justify-between rounded-md bg-primary text-primary-foreground px-3 h-9 text-[13px] font-medium transition-transform active:scale-[.98]" data-testid="link-new-trade">
+        <Link href="/trades/new" onClick={onNav} className="mx-1 flex items-center justify-center rounded-xl brand-gradient text-white px-3 h-10 text-[13px] font-semibold shadow-[0_8px_20px_-8px_hsl(262_83%_60%/.8)] transition-transform hover:brightness-110 active:scale-[.98]" data-testid="link-new-trade">
           <span className="flex items-center gap-2"><Plus className="h-4 w-4" /> Log trade</span>
         </Link>
       )}
       {NAV.map((g) => (
         <div key={g.group}>
-          <div className="eyebrow px-3 mb-1.5">{g.group}</div>
+          <div className="px-3 mb-2 text-[11.5px] font-medium text-muted-foreground/80">{g.group}</div>
           {g.items.map((it) => {
             const active = it.href === "/" ? loc === "/" : loc.startsWith(it.href);
             const Icon = it.icon;
             return (
               <Link key={it.href} href={it.href} onClick={onNav}
-                className={cn("group relative flex items-center gap-2.5 mx-1 px-2.5 h-8 rounded-md text-[13px] transition-colors", active ? "bg-sidebar-accent text-foreground" : "text-muted-foreground hover:text-foreground hover:bg-sidebar-accent/50")}
+                className={cn("group relative flex items-center gap-3 mx-1 mb-0.5 px-3 h-10 rounded-xl text-[13.5px] transition-all", active ? "brand-gradient text-white font-medium shadow-[0_8px_20px_-10px_hsl(262_83%_60%/.9)]" : "text-sidebar-foreground/75 hover:text-foreground hover:bg-sidebar-accent")}
                 data-testid={`link-nav-${it.label.toLowerCase()}`}>
-                {active && <span className="absolute -left-1 top-2 bottom-2 w-px bg-foreground" />}
-                <Icon className="h-[15px] w-[15px] opacity-80" strokeWidth={1.6} />
+                <Icon className={cn("h-[17px] w-[17px]", active ? "opacity-100" : "opacity-75 group-hover:opacity-100")} strokeWidth={1.8} />
                 {it.label}
               </Link>
             );
@@ -83,10 +82,10 @@ function Identity() {
   }
   const initials = (session?.user.email?.[0] ?? "U").toUpperCase();
   return (
-    <div className="space-y-3">
-      <div className="eyebrow">Private journal</div>
+    <div className="rounded-xl border border-sidebar-border bg-sidebar-accent/60 p-3 space-y-2">
+      <div className="text-[11px] font-medium text-muted-foreground">Private journal</div>
       <div className="flex items-center gap-2.5">
-        <div className="h-7 w-7 rounded-full bg-secondary border border-border flex items-center justify-center text-[11px] font-medium">{initials}</div>
+        <div className="h-8 w-8 rounded-full brand-gradient flex items-center justify-center text-[12px] font-semibold text-white shrink-0">{initials}</div>
         <div className="min-w-0 flex-1 text-[12px] truncate text-muted-foreground" data-testid="text-user-email">{session?.user.email ?? "Signed in"}</div>
         <button onClick={() => void signOut()} className="text-muted-foreground hover:text-foreground transition-colors" title="Sign out" data-testid="button-signout">
           <LogOut className="h-3.5 w-3.5" />
@@ -101,23 +100,23 @@ export function Shell({ children }: { children: ReactNode }) {
   const [open, setOpen] = useState(false);
   return (
     <div className="min-h-[100dvh] flex bg-background">
-      <aside className="hidden md:flex w-[232px] shrink-0 flex-col border-r border-sidebar-border bg-sidebar px-3 py-5 sticky top-0 h-[100dvh]">
+      <aside className="hidden md:flex w-[248px] shrink-0 flex-col border-r border-sidebar-border bg-sidebar/90 backdrop-blur px-3 py-6 sticky top-0 h-[100dvh]">
         <Mark />
         <div className="flex-1 overflow-y-auto"><Nav /></div>
-        <div className="pt-4 border-t border-sidebar-border"><Identity /></div>
+        <div className="pt-4"><Identity /></div>
       </aside>
       {open && (
         <div className="fixed inset-0 z-50 md:hidden">
-          <div className="absolute inset-0 bg-background/80" onClick={() => setOpen(false)} />
+          <div className="absolute inset-0 bg-background/80 backdrop-blur-sm" onClick={() => setOpen(false)} />
           <aside className="absolute left-0 top-0 bottom-0 w-[260px] bg-sidebar border-r border-sidebar-border px-3 py-5 flex flex-col">
             <div className="flex items-center justify-between"><Mark /><button onClick={() => setOpen(false)} data-testid="button-close-menu"><X className="h-4 w-4" /></button></div>
             <div className="flex-1 overflow-y-auto"><Nav onNav={() => setOpen(false)} /></div>
-            <div className="pt-4 border-t border-sidebar-border"><Identity /></div>
+            <div className="pt-4"><Identity /></div>
           </aside>
         </div>
       )}
       <div className="flex-1 min-w-0 flex flex-col">
-        <div className="md:hidden flex items-center justify-between px-4 h-12 border-b border-border">
+        <div className="md:hidden flex items-center justify-between px-4 h-14 border-b border-border bg-sidebar/80 backdrop-blur sticky top-0 z-40">
           <Mark />
           <button onClick={() => setOpen(true)} data-testid="button-open-menu"><Menu className="h-5 w-5" /></button>
         </div>

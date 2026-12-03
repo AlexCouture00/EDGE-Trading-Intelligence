@@ -46,7 +46,7 @@ export function Accounts({ p }: { p: Portfolio }) {
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-[12.5px] min-w-[760px]">
-              <thead><tr className="text-left text-muted-foreground border-b border-card-border">
+              <thead><tr className="text-left text-muted-foreground bg-[hsl(233_24%_15%)]">
                 <th className="font-normal px-4 py-2">Account</th><th className="font-normal px-3 py-2">Status</th>
                 <th className="font-normal px-3 py-2 text-right">Size</th><th className="font-normal px-3 py-2 text-right">Balance</th>
                 <th className="font-normal px-3 py-2 text-right">Balance change</th><th className="font-normal px-3 py-2">Balance date</th><th className="px-4" />
@@ -56,7 +56,7 @@ export function Accounts({ p }: { p: Portfolio }) {
                   const s = accountSnapshot(p, a.id);
                   const payoutPending = p.payouts.some((x) => x.accountId === a.id && (x.status === "requested" || x.status === "approved"));
                   return (
-                    <tr key={a.id} onClick={() => setSelected(a.id)} className={cn("border-b border-card-border/60 last:border-0 row-hover cursor-pointer", current?.id === a.id && "bg-[hsl(220_6%_100%/.03)]")} data-testid={`row-account-${a.id}`}>
+                    <tr key={a.id} onClick={() => setSelected(a.id)} className={cn("border-b border-card-border/60 last:border-0 row-hover cursor-pointer", current?.id === a.id && "bg-[hsl(262_83%_70%/.08)]")} data-testid={`row-account-${a.id}`}>
                       <td className="px-4 py-2.5"><div className="font-medium">{a.name}</div><div className="text-[11px] text-muted-foreground">{firmName(a.firmId)} · {a.marketType}{a.phase ? ` · ${a.phase}` : ""}</div></td>
                       <td className="px-3 py-2.5"><div className="flex gap-1 flex-wrap"><Pill tone={statusTone(a.status)}>{ACCOUNT_STATUS[a.status]}</Pill>{payoutPending && <Pill tone="caution">Payout pending</Pill>}</div></td>
                       <td className="px-3 py-2.5 text-right num">{money(a.nominalSize, a.currency)}</td>
@@ -152,17 +152,17 @@ function BalancePanel({ p, account, onAdd, onFix }: { p: Portfolio; account: Pro
       {s.balances.length ? (
         <ResponsiveContainer width="100%" height={220}>
           <LineChart data={points}>
-            <CartesianGrid vertical={false} stroke="hsl(220 6% 14%)" />
-            <XAxis type="number" dataKey="t" scale="time" domain={["dataMin", "dataMax"]} tickFormatter={(t: number) => balanceDateLabel(new Date(t).toISOString().slice(0, 10))} tick={axisTick} stroke="hsl(220 6% 18%)" />
-            <YAxis type="number" domain={["auto", "auto"]} tickFormatter={(v: number) => money(v, cur, { compact: true })} tick={axisTick} stroke="hsl(220 6% 18%)" width={64} />
+            <CartesianGrid vertical={false} stroke="hsl(233 22% 17%)" />
+            <XAxis type="number" dataKey="t" scale="time" domain={["dataMin", "dataMax"]} tickFormatter={(t: number) => balanceDateLabel(new Date(t).toISOString().slice(0, 10))} tick={axisTick} stroke="hsl(233 20% 22%)" />
+            <YAxis type="number" domain={["auto", "auto"]} tickFormatter={(v: number) => money(v, cur, { compact: true })} tick={axisTick} stroke="hsl(233 20% 22%)" width={64} />
             <RTooltip contentStyle={tipStyle} labelFormatter={(t: number) => balanceDateLabel(new Date(t).toISOString().slice(0, 10))} formatter={(v: number) => [money(v, cur), "Recorded balance"]} />
-            <Line type="stepAfter" dataKey="v" stroke="#61A9BD" strokeWidth={1.8} dot={points.length < 12} isAnimationActive={false} />
+            <Line type="stepAfter" dataKey="v" stroke="#9B7BF7" strokeWidth={1.8} dot={points.length < 12} isAnimationActive={false} />
           </LineChart>
         </ResponsiveContainer>
       ) : <ChartEmpty>No snapshots yet. The chart starts at the starting balance once you record the first update. Values between snapshots are not interpolated.</ChartEmpty>}
       {s.balances.length > 0 && <p className="text-[11.5px] text-muted-foreground mt-2">Progress follows balance dates. The chart shows the latest entry for each day; every original entry is retained below. Previous balances and differences follow chronological order.</p>}
       {s.balances.length > 0 && (
-        <div className="overflow-x-auto -mx-4 mt-4">
+        <div className="overflow-x-auto -mx-5 mt-4">
           <table className="w-full text-[12.5px] min-w-[620px]">
             <thead><tr className="text-left text-muted-foreground border-y border-card-border">
               <th className="font-normal px-4 py-2">Balance date / Added</th><th className="font-normal px-3 py-2 text-right">Previous</th><th className="font-normal px-3 py-2 text-right">New</th>

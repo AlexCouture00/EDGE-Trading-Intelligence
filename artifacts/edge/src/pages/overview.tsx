@@ -1,5 +1,5 @@
 import { Link } from "wouter";
-import { ArrowUpRight, Plus } from "lucide-react";
+import { Activity, ArrowUpRight, ListChecks, Plus, Scale, ShieldCheck, Sigma, Target, TrendingDown, TrendingUp } from "lucide-react";
 import { useGetAnalytics } from "@workspace/api-client-react";
 import { Button } from "@/components/ui/button";
 import { FilterBar } from "@/components/filter-bar";
@@ -44,14 +44,14 @@ export default function Overview() {
           ) : (
             <>
               <StatStrip>
-                <Stat label="Closed trades" value={m.totalTrades} testId="stat-closed-trades" />
-                <Stat label="Win rate" value={ratio(m.winRate)} sub={`${m.wins}W · ${m.losses}L · ${m.breakeven}BE`} testId="stat-win-rate" />
-                <Stat label="Profit factor (R)" value={pf(m)} sub={m.profitFactorInfinite ? "No losing R outcomes yet" : "Winning R / losing R"} testId="stat-pf" />
-                <Stat label="Avg R" value={rFmt(m.averageR)} valueClass={tone(m.averageR)} sub={`Median ${rFmt(m.medianR)} · n=${m.rSample}`} testId="stat-avg-r" hint="Includes directly entered R and historical R calculated from recorded initial risk. Trades without R are excluded." />
-                <Stat label="Total R" value={rFmt(m.rSample ? m.totalR : null)} valueClass={tone(m.totalR)} testId="stat-total-r" />
-                <Stat label="Max drawdown" value={m.rSample ? rFmt(-maxRDrawdown(a.equity)) : "—"} valueClass={maxRDrawdown(a.equity) ? "text-neg" : ""} sub="From cumulative R peak" testId="stat-max-dd" />
-                <Stat label="Plan adherence" value={ratio(m.ruleAdherence)} sub="Followed plan" testId="stat-adherence" />
-                <Stat label="Open" value={a.openTrades} sub="Not in metrics" testId="stat-open" />
+                <Stat icon={<ListChecks />} label="Closed trades" value={m.totalTrades} testId="stat-closed-trades" />
+                <Stat icon={<Target />} label="Win rate" value={ratio(m.winRate)} sub={`${m.wins}W · ${m.losses}L · ${m.breakeven}BE`} testId="stat-win-rate" />
+                <Stat icon={<Scale />} label="Profit factor (R)" value={pf(m)} sub={m.profitFactorInfinite ? "No losing R outcomes yet" : "Winning R / losing R"} testId="stat-pf" />
+                <Stat icon={<TrendingUp />} label="Avg R" value={rFmt(m.averageR)} valueClass={tone(m.averageR)} sub={`Median ${rFmt(m.medianR)} · n=${m.rSample}`} testId="stat-avg-r" hint="Includes directly entered R and historical R calculated from recorded initial risk. Trades without R are excluded." />
+                <Stat icon={<Sigma />} label="Total R" value={rFmt(m.rSample ? m.totalR : null)} valueClass={tone(m.totalR)} testId="stat-total-r" />
+                <Stat icon={<TrendingDown />} label="Max drawdown" value={m.rSample ? rFmt(-maxRDrawdown(a.equity)) : "—"} valueClass={maxRDrawdown(a.equity) ? "text-neg" : ""} sub="From cumulative R peak" testId="stat-max-dd" />
+                <Stat icon={<ShieldCheck />} label="Plan adherence" value={ratio(m.ruleAdherence)} sub="Followed plan" testId="stat-adherence" />
+                <Stat icon={<Activity />} label="Open" value={a.openTrades} sub="Not in metrics" testId="stat-open" />
               </StatStrip>
               {m.totalTrades < MIN_SAMPLE && (
                 <Caution>{m.totalTrades} closed trades in scope. Below {MIN_SAMPLE}, every figure here describes what happened — not what is likely to keep happening.</Caution>
@@ -77,7 +77,7 @@ export default function Overview() {
                   )}
                 </Panel>
               </div>
-              <div className="grid gap-4 lg:grid-cols-3">
+              <div className="stat-grid grid gap-4 lg:grid-cols-3">
                 <Stat label="Average hold" value={hours(m.averageHoldHours)} />
                 <Stat label="Current streak" value={m.streak === 0 ? "—" : `${Math.abs(m.streak)} ${m.streak > 0 ? "wins" : "losses"}`} valueClass={tone(m.streak)} />
                 <Stat label="R coverage" value={`${m.rSample}/${m.totalTrades}`} sub="Trades with a recorded R result" />
