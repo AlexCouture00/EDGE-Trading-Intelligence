@@ -15,8 +15,8 @@ export function PageHeader({ eyebrow, title, sub, actions }: { eyebrow: string; 
   return (
     <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between pb-5 rise">
       <div className="min-w-0">
-        <div className="eyebrow mb-2">{eyebrow}</div>
-        <h1 className="text-[26px] leading-tight font-medium tracking-[-0.02em]" data-testid="text-page-title">{title}</h1>
+        <div className="mb-2 inline-flex items-center gap-1.5 rounded-full border border-[hsl(262_83%_66%/.3)] bg-[hsl(262_83%_66%/.1)] px-2.5 py-0.5 text-[11px] font-medium text-[hsl(262_90%_80%)]">{eyebrow}</div>
+        <h1 className="text-[28px] leading-tight font-semibold tracking-[-0.02em]" data-testid="text-page-title">{title}</h1>
         {sub && <p className="mt-1.5 text-sm text-muted-foreground max-w-2xl">{sub}</p>}
       </div>
       {actions && <div className="flex flex-wrap items-center gap-2">{actions}</div>}
@@ -28,38 +28,39 @@ export function Panel({ title, meta, children, className, bodyClass, actions }: 
   return (
     <section className={cn("panel rise min-w-0", className)}>
       {(title || actions) && (
-        <header className="flex items-center justify-between gap-3 px-4 h-11 border-b border-card-border">
+        <header className="flex items-center justify-between gap-3 px-5 h-14">
           <div className="flex items-baseline gap-3 min-w-0">
-            <h2 className="text-[13px] font-medium truncate">{title}</h2>
+            <h2 className="text-[15px] font-semibold truncate">{title}</h2>
             {meta && <span className="text-[11px] text-muted-foreground truncate">{meta}</span>}
           </div>
           {actions}
         </header>
       )}
-      <div className={cn("p-4", bodyClass)}>{children}</div>
+      <div className={cn("px-5 pb-5 pt-1", bodyClass)}>{children}</div>
     </section>
   );
 }
 
-export function Stat({ label, value, sub, valueClass, testId, hint }: { label: string; value: ReactNode; sub?: ReactNode; valueClass?: string; testId?: string; hint?: string }) {
+export function Stat({ label, value, sub, valueClass, testId, hint, icon }: { label: string; value: ReactNode; sub?: ReactNode; valueClass?: string; testId?: string; hint?: string; icon?: ReactNode }) {
   const body = (
-    <div className="px-4 py-3.5 min-w-0">
-      <div className="eyebrow break-words">{label}</div>
-      <div className={cn("num text-[22px] mt-1.5 leading-tight tracking-tight [overflow-wrap:anywhere]", valueClass)} data-testid={testId}>{value}</div>
-      {sub && <div className="text-[11px] text-muted-foreground mt-2 break-words">{sub}</div>}
+    <div className="stat-tile px-4 py-4 min-w-0 h-full">
+      {icon && <div className="stat-icon mb-3 [&_svg]:h-4 [&_svg]:w-4">{icon}</div>}
+      <div className={cn("tabular-nums text-[26px] font-semibold leading-tight tracking-[-0.02em] [overflow-wrap:anywhere]", valueClass)} data-testid={testId}>{value}</div>
+      <div className="mt-1.5 flex items-center gap-2 text-[12px] text-muted-foreground break-words">{!icon && <span className="stat-dot" />}{label}</div>
+      {sub && <div className="text-[11px] text-muted-foreground/80 mt-1.5 break-words">{sub}</div>}
     </div>
   );
   if (!hint) return body;
   return (
     <Tooltip>
-      <TooltipTrigger asChild><div className="cursor-help min-w-0">{body}</div></TooltipTrigger>
+      <TooltipTrigger asChild><div className="cursor-help min-w-0 h-full">{body}</div></TooltipTrigger>
       <TooltipContent className="max-w-xs text-xs">{hint}</TooltipContent>
     </Tooltip>
   );
 }
 
 export function StatStrip({ children, className }: { children: ReactNode; className?: string }) {
-  return <div className={cn("panel rise grid grid-cols-[repeat(auto-fit,minmax(min(100%,190px),1fr))] divide-x divide-y divide-card-border", className)}>{children}</div>;
+  return <div className={cn("panel rise stat-grid grid gap-3 p-3 grid-cols-[repeat(auto-fit,minmax(min(100%,180px),1fr))]", className)}>{children}</div>;
 }
 
 export function SampleBadge({ n, min = MIN_SAMPLE }: { n: number; min?: number }) {
@@ -68,7 +69,7 @@ export function SampleBadge({ n, min = MIN_SAMPLE }: { n: number; min?: number }
   return (
     <Tooltip>
       <TooltipTrigger asChild>
-        <span className="inline-flex items-center gap-1 rounded-sm border border-[hsl(var(--caution)/.3)] px-1.5 py-px text-[10px] font-mono uppercase tracking-wider text-caution">
+        <span className="inline-flex items-center gap-1 rounded-full border border-[hsl(var(--caution)/.3)] bg-[hsl(var(--caution)/.08)] px-2 py-px text-[10px] font-mono uppercase tracking-wider text-caution">
           n&lt;{min}
         </span>
       </TooltipTrigger>
@@ -79,7 +80,7 @@ export function SampleBadge({ n, min = MIN_SAMPLE }: { n: number; min?: number }
 
 export function Caution({ children }: { children: ReactNode }) {
   return (
-    <div className="flex gap-2.5 rounded-md border border-[hsl(var(--caution)/.22)] bg-[hsl(var(--caution)/.05)] px-3 py-2.5 text-[12.5px] text-[hsl(38_30%_78%)]">
+    <div className="flex gap-2.5 rounded-xl border border-[hsl(var(--caution)/.25)] bg-[hsl(var(--caution)/.07)] px-4 py-3 text-[12.5px] text-[hsl(38_60%_80%)]">
       <AlertTriangle className="h-3.5 w-3.5 mt-0.5 shrink-0 text-caution" />
       <div>{children}</div>
     </div>
@@ -112,8 +113,8 @@ export function ErrorBlock({ error, retry }: { error: unknown; retry?: () => voi
 
 export function Empty({ title, body, action, icon }: { title: string; body: ReactNode; action?: ReactNode; icon?: ReactNode }) {
   return (
-    <div className="flex flex-col items-center text-center py-12 px-6 grid-bg rounded-md" data-testid="status-empty">
-      <div className="h-10 w-10 rounded-md border border-border bg-card flex items-center justify-center text-muted-foreground mb-4">
+    <div className="flex flex-col items-center text-center py-12 px-6 grid-bg rounded-xl" data-testid="status-empty">
+      <div className="h-12 w-12 rounded-full brand-gradient flex items-center justify-center text-white mb-4 shadow-[0_8px_24px_-8px_hsl(262_83%_60%/.7)]">
         {icon ?? <span className="num text-xs">0</span>}
       </div>
       <div className="text-sm font-medium">{title}</div>
@@ -156,16 +157,16 @@ export function GroupTable({ rows, currency, label = "Group", empty, onRowClick,
 }) {
   if (!rows.length) return <>{empty ?? <div className="text-sm text-muted-foreground py-6 text-center">No closed trades in scope.</div>}</>;
   return (
-    <div className="overflow-x-auto -mx-4">
+    <div className="overflow-x-auto -mx-5">
       <table className="w-full text-[12.5px]">
         <thead>
-          <tr className="text-left text-muted-foreground border-b border-card-border">
-            <th className="font-normal px-4 py-2">{label}</th>
-            <th className="font-normal px-3 py-2 text-right">Trades</th>
-            <th className="font-normal px-3 py-2 text-right">Win rate</th>
-            <th className="font-normal px-3 py-2 text-right">{winningAverage ? "Avg winning R" : "Avg R"}</th>
-            <th className="font-normal px-3 py-2 text-right">Total R</th>
-            <th className="font-normal px-4 py-2 text-right">PF (R)</th>
+          <tr className="text-left text-muted-foreground bg-[hsl(233_24%_15%)] text-[11.5px]">
+            <th className="font-medium px-5 py-2.5">{label}</th>
+            <th className="font-medium px-3 py-2.5 text-right">Trades</th>
+            <th className="font-medium px-3 py-2.5 text-right">Win rate</th>
+            <th className="font-medium px-3 py-2.5 text-right">{winningAverage ? "Avg winning R" : "Avg R"}</th>
+            <th className="font-medium px-3 py-2.5 text-right">Total R</th>
+            <th className="font-medium px-5 py-2.5 text-right">PF (R)</th>
           </tr>
         </thead>
         <tbody>
@@ -173,7 +174,7 @@ export function GroupTable({ rows, currency, label = "Group", empty, onRowClick,
             const low = g.sampleWarning || g.totalTrades < Math.max(MIN_SAMPLE, minSample);
             return (
               <tr key={g.id} onClick={onRowClick ? () => onRowClick(g) : undefined} className={cn("border-b border-card-border/60 last:border-0 row-hover", onRowClick && "cursor-pointer")} data-testid={`row-group-${g.id}`}>
-                <td className="px-4 py-2.5">
+                <td className="px-5 py-2.5">
                   <div className="flex items-center gap-2 min-w-0">
                     {showColor && <span className="h-2 w-2 rounded-full shrink-0" style={{ background: g.color ?? "hsl(var(--muted-foreground))" }} />}
                     <span className="truncate max-w-[260px]">{g.name}</span>
@@ -184,7 +185,7 @@ export function GroupTable({ rows, currency, label = "Group", empty, onRowClick,
                 <td className={cn("px-3 py-2.5 text-right num", low && "text-muted-foreground")}>{ratio(g.winRate)}</td>
                 <td className="px-3 py-2.5 text-right"><R v={winningAverage ? g.averageWinningR ?? null : g.averageR} /></td>
                 <td className="px-3 py-2.5 text-right"><R v={g.rSample ? g.totalR : null} /></td>
-                <td className="px-4 py-2.5 text-right num">{pf(g)}</td>
+                <td className="px-5 py-2.5 text-right num">{pf(g)}</td>
               </tr>
             );
           })}
@@ -195,11 +196,11 @@ export function GroupTable({ rows, currency, label = "Group", empty, onRowClick,
 }
 
 export function StatusPill({ status }: { status: string }) {
-  const cls = status === "closed" ? "text-foreground/80 border-border" : status === "open" ? "text-signal border-[hsl(var(--signal)/.35)]" : "text-muted-foreground border-dashed border-border";
-  return <span className={cn("inline-flex items-center rounded-sm border px-1.5 py-px text-[10px] font-mono uppercase tracking-wider", cls)}>{status}</span>;
+  const cls = status === "closed" ? "text-foreground/80 border-border" : status === "open" ? "text-signal border-[hsl(var(--signal)/.35)] bg-[hsl(var(--signal)/.1)]" : "text-muted-foreground border-dashed border-border";
+  return <span className={cn("inline-flex items-center rounded-full border px-2 py-px text-[10px] font-mono uppercase tracking-wider", cls)}>{status}</span>;
 }
 
 export function DirPill({ d }: { d?: string }) {
   if (!d) return <span className="text-muted-foreground">—</span>;
-  return <span className={cn("num text-[11px] uppercase tracking-wider", d === "long" ? "text-pos" : "text-neg")}>{d === "long" ? "Long" : "Short"}</span>;
+  return <span className={cn("num inline-flex rounded-full px-2 py-px text-[10.5px] uppercase tracking-wider", d === "long" ? "text-pos bg-[hsl(var(--pos)/.12)]" : "text-neg bg-[hsl(var(--neg)/.12)]")}>{d === "long" ? "Long" : "Short"}</span>;
 }

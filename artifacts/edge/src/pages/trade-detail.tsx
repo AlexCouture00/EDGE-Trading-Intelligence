@@ -97,7 +97,7 @@ export default function TradeDetail() {
           {t.executions && t.executions.length > 0 && (
             <Panel title="Executions" bodyClass="p-0">
               <table className="w-full text-[12.5px] num">
-                <thead><tr className="text-muted-foreground text-left border-b border-card-border"><th className="font-normal px-4 py-2">Kind</th><th className="font-normal px-3 py-2">Time</th><th className="font-normal px-3 py-2 text-right">Qty</th><th className="font-normal px-3 py-2 text-right">Price</th></tr></thead>
+                <thead><tr className="text-muted-foreground text-left bg-[hsl(233_24%_15%)]"><th className="font-normal px-4 py-2">Kind</th><th className="font-normal px-3 py-2">Time</th><th className="font-normal px-3 py-2 text-right">Qty</th><th className="font-normal px-3 py-2 text-right">Price</th></tr></thead>
                 <tbody>{t.executions.map((x, i) => <tr key={i} className="border-b border-card-border/60 last:border-0"><td className="px-4 py-2 uppercase">{x.kind}</td><td className="px-3 py-2">{dt(x.timestamp)}</td><td className="px-3 py-2 text-right">{x.quantity}</td><td className="px-3 py-2 text-right">{x.price}</td></tr>)}</tbody>
               </table>
             </Panel>

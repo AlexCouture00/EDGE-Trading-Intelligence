@@ -5,7 +5,7 @@ import { rFmt } from "@/lib/format";
 function MfeTable({ rows, label }: { rows: MfeGroup[]; label: string }) {
   return <div className="overflow-x-auto">
     <table className="w-full text-xs num">
-      <thead><tr className="text-muted-foreground text-right border-b border-card-border">
+      <thead><tr className="text-muted-foreground text-right bg-[hsl(233_24%_15%)]">
         {[label, "Paired / closed", "Avg MFE", "Avg winning R", "Avg gap"].map((title, i) =>
           <th key={title} scope="col" className={`font-normal px-3 py-2 whitespace-nowrap ${i === 0 ? "text-left" : ""}`}>{title}</th>)}
       </tr></thead>
