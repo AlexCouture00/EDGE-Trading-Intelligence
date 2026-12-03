@@ -156,7 +156,7 @@ function BalancePanel({ p, account, onAdd, onFix }: { p: Portfolio; account: Pro
             <XAxis type="number" dataKey="t" scale="time" domain={["dataMin", "dataMax"]} tickFormatter={(t: number) => balanceDateLabel(new Date(t).toISOString().slice(0, 10))} tick={axisTick} stroke="hsl(233 20% 22%)" />
             <YAxis type="number" domain={["auto", "auto"]} tickFormatter={(v: number) => money(v, cur, { compact: true })} tick={axisTick} stroke="hsl(233 20% 22%)" width={64} />
             <RTooltip contentStyle={tipStyle} labelFormatter={(t: number) => balanceDateLabel(new Date(t).toISOString().slice(0, 10))} formatter={(v: number) => [money(v, cur), "Recorded balance"]} />
-            <Line type="stepAfter" dataKey="v" stroke="#9B7BF7" strokeWidth={1.8} dot={points.length < 12} isAnimationActive={false} />
+            <Line type="stepAfter" dataKey="v" stroke="#4F8BF5" strokeWidth={1.8} dot={points.length < 12} isAnimationActive={false} />
           </LineChart>
         </ResponsiveContainer>
       ) : <ChartEmpty>No snapshots yet. The chart starts at the starting balance once you record the first update. Values between snapshots are not interpolated.</ChartEmpty>}

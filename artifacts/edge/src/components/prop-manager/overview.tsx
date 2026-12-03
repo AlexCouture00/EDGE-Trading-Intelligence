@@ -10,7 +10,7 @@ import { monthLabel } from "@/lib/month-label";
 import { ACCOUNT_STATUS, ChartEmpty, MARKETS, Sel, axisTick, tipStyle } from "./shared";
 
 const ALL = "__all";
-const C = { cyan: "#9B7BF7", red: "#F0607E", green: "#34C98A", grey: "#8C92B0", blue: "#38BDF8", orange: "#F5A524" };
+const C = { cyan: "#4F8BF5", red: "#F0607E", green: "#34C98A", grey: "#8C92B0", blue: "#38BDF8", orange: "#F5A524" };
 
 export function Overview({ p }: { p: Portfolio }) {
   const currencies = useMemo(() => [...new Set(["USD", ...p.accounts.map((a) => a.currency), ...p.expenses.map((e) => e.currency)])].sort(), [p]);
