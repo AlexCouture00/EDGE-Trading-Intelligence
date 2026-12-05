@@ -267,6 +267,15 @@ table's protections plus unchanged security and contents of every existing EDGE
 table. No Supabase migration has been authorized merely by adding these files.
 The earlier release-specific scripts now refuse to run, as intended.
 
+Alternative without a direct database connection: paste
+`lib/db/supabase/week-notes-sql-editor.sql` into the Supabase SQL Editor and run it
+once. In one transaction it refuses to change anything unless exactly the six
+reviewed migrations (ending with 0005) are recorded and the table is absent, then
+applies the unchanged 0006 SQL and records it in `drizzle.__drizzle_migrations`
+with the same hash and timestamp the Drizzle migrator uses, so later migrations
+and `migrate:week-notes` see it as applied. Running it a second time stops
+without changes.
+
 ## MFE tracking: additive migration
 
 MFE is the manually recorded maximum favorable excursion in R while a trade
