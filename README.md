@@ -46,6 +46,7 @@ For a conventional development environment, launch each application with its own
 - **Confluences** are owner-managed. The trade/confluence join stores a historical name, description, category and color snapshot. Archiving never removes a historical link.
 - **Strategies** hold entry, exit and risk rules. Archiving preserves assigned trades.
 - **Settings** store a validated IANA timezone and preferred risk limit.
+- **Day notes** and **weekly reviews** are owner-scoped calendar reflections. A weekly review is keyed by the week's Sunday and holds what was learned, what went well and an optional 1–10 score.
 
 UUID primary keys, foreign keys and owner/date indexes are included. Only deleting a trade cascades to its own execution and confluence-link records. Catalog entities are archived, not deleted.
 

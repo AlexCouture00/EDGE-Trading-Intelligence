@@ -593,6 +593,75 @@ export const DeleteDayNoteParams = zod.object({
 export const DeleteDayNoteResponse = zod.void()
 
 
+export const listWeekNotesQueryFromRegExp = new RegExp('^\\d{4}-\\d{2}-\\d{2}$');
+export const listWeekNotesQueryToRegExp = new RegExp('^\\d{4}-\\d{2}-\\d{2}$');
+
+
+export const ListWeekNotesQueryParams = zod.object({
+  "from": zod.coerce.string().regex(listWeekNotesQueryFromRegExp),
+  "to": zod.coerce.string().regex(listWeekNotesQueryToRegExp)
+})
+
+export const listWeekNotesResponseWeekStartRegExp = new RegExp('^\\d{4}-\\d{2}-\\d{2}$');
+export const listWeekNotesResponseRatingMax = 10;
+
+
+
+export const ListWeekNotesResponseItem = zod.object({
+  "weekStart": zod.string().regex(listWeekNotesResponseWeekStartRegExp).describe('First calendar day of the week (Sunday)'),
+  "learned": zod.string(),
+  "didWell": zod.string(),
+  "rating": zod.number().int().min(1).max(listWeekNotesResponseRatingMax).nullable(),
+  "updatedAt": zod.coerce.date()
+})
+export const ListWeekNotesResponse = zod.array(ListWeekNotesResponseItem)
+
+
+export const saveWeekNotePathWeekStartRegExp = new RegExp('^\\d{4}-\\d{2}-\\d{2}$');
+
+
+export const SaveWeekNoteParams = zod.object({
+  "weekStart": zod.coerce.string().regex(saveWeekNotePathWeekStartRegExp).describe('First day of the week (a Sunday)')
+})
+
+export const saveWeekNoteBodyLearnedMax = 10000;
+
+export const saveWeekNoteBodyDidWellMax = 10000;
+
+export const saveWeekNoteBodyRatingMax = 10;
+
+
+
+export const SaveWeekNoteBody = zod.object({
+  "learned": zod.string().max(saveWeekNoteBodyLearnedMax),
+  "didWell": zod.string().max(saveWeekNoteBodyDidWellMax),
+  "rating": zod.number().int().min(1).max(saveWeekNoteBodyRatingMax).nullable().describe('Self-assessed week score out of 10')
+})
+
+export const saveWeekNoteResponseWeekStartRegExp = new RegExp('^\\d{4}-\\d{2}-\\d{2}$');
+export const saveWeekNoteResponseRatingMax = 10;
+
+
+
+export const SaveWeekNoteResponse = zod.object({
+  "weekStart": zod.string().regex(saveWeekNoteResponseWeekStartRegExp).describe('First calendar day of the week (Sunday)'),
+  "learned": zod.string(),
+  "didWell": zod.string(),
+  "rating": zod.number().int().min(1).max(saveWeekNoteResponseRatingMax).nullable(),
+  "updatedAt": zod.coerce.date()
+})
+
+
+export const deleteWeekNotePathWeekStartRegExp = new RegExp('^\\d{4}-\\d{2}-\\d{2}$');
+
+
+export const DeleteWeekNoteParams = zod.object({
+  "weekStart": zod.coerce.string().regex(deleteWeekNotePathWeekStartRegExp).describe('First day of the week (a Sunday)')
+})
+
+export const DeleteWeekNoteResponse = zod.void()
+
+
 /**
  * Returns the single authorized Supabase user; rejects every other identity.
  */

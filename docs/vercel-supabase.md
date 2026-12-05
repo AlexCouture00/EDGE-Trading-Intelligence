@@ -241,6 +241,41 @@ journal trades are not deleted. Archiving continues to preserve history.
 The Challenges tab is hidden; existing challenge records are retained unless
 their parent prop account is explicitly deleted.
 
+## Weekly reviews: additive migration pending approval
+
+The generated migration `0006_week_notes.sql` creates one new, empty table,
+`edge_week_notes` (owner, week start, what was learned, what went well, an
+optional 1–10 score with a database check, update time), keyed by owner and
+week start. Weeks run Sunday to Saturday and are identified by their Sunday;
+the API refuses any other day. The same statement enables RLS and revokes
+`PUBLIC`, `anon` and `authenticated` access, matching daily notes. It changes no
+existing table, row, foreign key or index, and nothing runs at startup or deploy.
+
+Until it is applied to Supabase, the calendar keeps working; only the weekly
+review panel shows a request error.
+
+`validate:migrations` covers fresh initialization, the additive upgrade, the new
+table's lockdown and the rating check on a disposable local database, then runs
+the API tests (including owner isolation for weekly reviews) against it.
+
+The maintenance command `pnpm --filter @workspace/db run migrate:week-notes`
+defaults to a read-only audit of the intended Session pooler target and the six
+existing migration hashes. `--apply` additionally requires
+`EDGE_CONFIRM_WEEK_NOTES_MIGRATION=add-weekly-reviews`, permits only the reviewed
+seventh migration (its file hash is pinned in the script), and verifies the new
+table's protections plus unchanged security and contents of every existing EDGE
+table. No Supabase migration has been authorized merely by adding these files.
+The earlier release-specific scripts now refuse to run, as intended.
+
+Alternative without a direct database connection: paste
+`lib/db/supabase/week-notes-sql-editor.sql` into the Supabase SQL Editor and run it
+once. In one transaction it refuses to change anything unless exactly the six
+reviewed migrations (ending with 0005) are recorded and the table is absent, then
+applies the unchanged 0006 SQL and records it in `drizzle.__drizzle_migrations`
+with the same hash and timestamp the Drizzle migrator uses, so later migrations
+and `migrate:week-notes` see it as applied. Running it a second time stops
+without changes.
+
 ## MFE tracking: additive migration
 
 MFE is the manually recorded maximum favorable excursion in R while a trade
