@@ -21,4 +21,5 @@ export * from "./accounts";
 export * from "./research";
 export * from "./trades";
 export * from "./day-notes";
+export * from "./week-notes";
 export * from "./prop-manager";

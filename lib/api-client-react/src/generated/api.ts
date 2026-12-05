@@ -45,6 +45,7 @@ import type {
   ListDayNotesParams,
   ListStrategiesParams,
   ListTradesParams,
+  ListWeekNotesParams,
   PropDeletionConfirmation,
   PropPortfolio,
   PropRecordInput,
@@ -53,7 +54,9 @@ import type {
   Strategy,
   StrategyInput,
   Trade,
-  TradeInput
+  TradeInput,
+  WeekNote,
+  WeekNoteInput
 } from './api.schemas';
 
 import { customFetch } from '../custom-fetch';
@@ -682,6 +685,259 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
         TContext
       > => {
       return useMutation(getDeleteDayNoteMutationOptions(options), queryClient);
+    }
+
+export const getListWeekNotesUrl = (params: ListWeekNotesParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/api/edge/week-notes?${stringifiedParams}` : `/api/edge/week-notes`
+}
+
+export const listWeekNotes = async (params: ListWeekNotesParams, options?: Parameters<typeof customFetch>[1]): Promise<WeekNote[]> => {
+
+  return customFetch<WeekNote[]>(getListWeekNotesUrl(params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getListWeekNotesQueryKey = (params?: ListWeekNotesParams,) => {
+    return [
+    `/api/edge/week-notes`, ...(params ? [params] : [])
+    ] as const;
+    }
+
+
+export const getListWeekNotesQueryOptions = <TData = Awaited<ReturnType<typeof listWeekNotes>>, TError = ErrorType<void>>(params: ListWeekNotesParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listWeekNotes>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getListWeekNotesQueryKey(params);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof listWeekNotes>>> = ({ signal }) => listWeekNotes(params, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof listWeekNotes>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type ListWeekNotesQueryResult = NonNullable<Awaited<ReturnType<typeof listWeekNotes>>>
+export type ListWeekNotesQueryError = ErrorType<void>
+
+
+export function useListWeekNotes<TData = Awaited<ReturnType<typeof listWeekNotes>>, TError = ErrorType<void>>(
+ params: ListWeekNotesParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof listWeekNotes>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof listWeekNotes>>,
+          TError,
+          Awaited<ReturnType<typeof listWeekNotes>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useListWeekNotes<TData = Awaited<ReturnType<typeof listWeekNotes>>, TError = ErrorType<void>>(
+ params: ListWeekNotesParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listWeekNotes>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof listWeekNotes>>,
+          TError,
+          Awaited<ReturnType<typeof listWeekNotes>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useListWeekNotes<TData = Awaited<ReturnType<typeof listWeekNotes>>, TError = ErrorType<void>>(
+ params: ListWeekNotesParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listWeekNotes>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+
+export function useListWeekNotes<TData = Awaited<ReturnType<typeof listWeekNotes>>, TError = ErrorType<void>>(
+ params: ListWeekNotesParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listWeekNotes>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getListWeekNotesQueryOptions(params,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export const getSaveWeekNoteUrl = (weekStart: string,) => {
+
+
+
+
+  return `/api/edge/week-notes/${weekStart}`
+}
+
+export const saveWeekNote = async (weekStart: string,
+    weekNoteInput: WeekNoteInput, options?: Parameters<typeof customFetch>[1]): Promise<WeekNote> => {
+
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+return customFetch<WeekNote>(getSaveWeekNoteUrl(weekStart),
+  {
+    ...options,
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    body: JSON.stringify(weekNoteInput)
+  }
+);}
+
+
+
+
+
+export const getSaveWeekNoteMutationKey = () => ['saveWeekNote'] as const;
+
+export const getSaveWeekNoteMutationOptions = <TError = ErrorType<void>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof saveWeekNote>>, TError,SaveWeekNoteMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof saveWeekNote>>, TError,SaveWeekNoteMutationVariables, TContext> => {
+
+const mutationKey = getSaveWeekNoteMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof saveWeekNote>>, SaveWeekNoteMutationVariables> = (props) => {
+          const {weekStart,data} = props ?? {};
+
+          return  saveWeekNote(weekStart,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type SaveWeekNoteMutationResult = NonNullable<Awaited<ReturnType<typeof saveWeekNote>>>
+    export type SaveWeekNoteMutationBody = BodyType<WeekNoteInput>
+    export type SaveWeekNoteMutationError = ErrorType<void>
+    export type SaveWeekNoteMutationVariables = {weekStart: string;data: BodyType<WeekNoteInput>}
+
+    export const useSaveWeekNote = <TError = ErrorType<void>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof saveWeekNote>>, TError,SaveWeekNoteMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof saveWeekNote>>,
+        TError,
+        SaveWeekNoteMutationVariables,
+        TContext
+      > => {
+      return useMutation(getSaveWeekNoteMutationOptions(options), queryClient);
+    }
+
+export const getDeleteWeekNoteUrl = (weekStart: string,) => {
+
+
+
+
+  return `/api/edge/week-notes/${weekStart}`
+}
+
+export const deleteWeekNote = async (weekStart: string, options?: Parameters<typeof customFetch>[1]): Promise<void> => {
+
+  return customFetch<void>(getDeleteWeekNoteUrl(weekStart),
+  {
+    ...options,
+    method: 'DELETE'
+
+
+  }
+);}
+
+
+
+
+
+export const getDeleteWeekNoteMutationKey = () => ['deleteWeekNote'] as const;
+
+export const getDeleteWeekNoteMutationOptions = <TError = ErrorType<void>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof deleteWeekNote>>, TError,DeleteWeekNoteMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof deleteWeekNote>>, TError,DeleteWeekNoteMutationVariables, TContext> => {
+
+const mutationKey = getDeleteWeekNoteMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof deleteWeekNote>>, DeleteWeekNoteMutationVariables> = (props) => {
+          const {weekStart} = props ?? {};
+
+          return  deleteWeekNote(weekStart,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type DeleteWeekNoteMutationResult = NonNullable<Awaited<ReturnType<typeof deleteWeekNote>>>
+
+    export type DeleteWeekNoteMutationError = ErrorType<void>
+    export type DeleteWeekNoteMutationVariables = {weekStart: string}
+
+    export const useDeleteWeekNote = <TError = ErrorType<void>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof deleteWeekNote>>, TError,DeleteWeekNoteMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof deleteWeekNote>>,
+        TError,
+        DeleteWeekNoteMutationVariables,
+        TContext
+      > => {
+      return useMutation(getDeleteWeekNoteMutationOptions(options), queryClient);
     }
 
 export const getGetPrivateSessionUrl = () => {

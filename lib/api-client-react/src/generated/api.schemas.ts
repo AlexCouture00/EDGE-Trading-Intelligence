@@ -387,6 +387,37 @@ export interface DayNote {
   updatedAt: string;
 }
 
+export interface WeekNoteInput {
+  /** @maxLength 10000 */
+  learned: string;
+  /** @maxLength 10000 */
+  didWell: string;
+  /**
+     * Self-assessed week score out of 10
+     * @minimum 1
+     * @maximum 10
+     * @nullable
+     */
+  rating: number | null;
+}
+
+export interface WeekNote {
+  /**
+     * First calendar day of the week (Sunday)
+     * @pattern ^\d{4}-\d{2}-\d{2}$
+     */
+  weekStart: string;
+  learned: string;
+  didWell: string;
+  /**
+     * @minimum 1
+     * @maximum 10
+     * @nullable
+     */
+  rating: number | null;
+  updatedAt: string;
+}
+
 export interface HealthStatus {
   status: string;
 }
@@ -845,6 +876,17 @@ export const DirectionParameter = {
 } as const;
 
 export type ListDayNotesParams = {
+/**
+ * @pattern ^\d{4}-\d{2}-\d{2}$
+ */
+from: string;
+/**
+ * @pattern ^\d{4}-\d{2}-\d{2}$
+ */
+to: string;
+};
+
+export type ListWeekNotesParams = {
 /**
  * @pattern ^\d{4}-\d{2}-\d{2}$
  */

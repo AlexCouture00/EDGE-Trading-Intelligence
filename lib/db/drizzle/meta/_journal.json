@@ -43,6 +43,13 @@
       "when": 1795831144091,
       "tag": "0005_aberrant_nextwave",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1796480907233,
+      "tag": "0006_week_notes",
+      "breakpoints": true
     }
   ]
 }

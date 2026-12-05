@@ -129,7 +129,7 @@ async function main() {
       // These destructive fixture operations only run in the disposable database.
       await client.query("ALTER TABLE public.edge_trades DROP COLUMN volatility");
       await client.query("ALTER TABLE public.edge_trades DROP COLUMN mfe_r");
-      for (const table of ["edge_prop_balances", "edge_prop_challenges", "edge_prop_rules", "edge_prop_expenses", "edge_prop_payouts", "edge_prop_accounts", "edge_prop_firms"]) {
+      for (const table of ["edge_week_notes", "edge_prop_balances", "edge_prop_challenges", "edge_prop_rules", "edge_prop_expenses", "edge_prop_payouts", "edge_prop_accounts", "edge_prop_firms"]) {
         await client.query(`DROP TABLE public.${table}`);
       }
       await client.query("DELETE FROM drizzle.__drizzle_migrations WHERE created_at > $1", [migrationEntries[1]!.when]);
@@ -185,6 +185,8 @@ async function main() {
       await client.query("ALTER TABLE public.edge_prop_expenses ALTER COLUMN firm_id SET NOT NULL");
       const generalExpensesUpgrade = migrationEntries.find(entry => entry.tag === "0005_aberrant_nextwave");
       assert.ok(generalExpensesUpgrade, "General-expenses migration must be registered");
+      // Later releases replay too; the weekly-notes table is empty at this point.
+      await client.query("DROP TABLE public.edge_week_notes");
       await client.query("DELETE FROM drizzle.__drizzle_migrations WHERE created_at >= $1", [generalExpensesUpgrade.when]);
       await migrate(drizzle(client), { migrationsFolder });
       assert.deepEqual((await client.query("SELECT * FROM public.edge_prop_expenses WHERE id=$1", [expenseCanary.rows[0].id])).rows, expenseCanary.rows);
@@ -192,6 +194,19 @@ async function main() {
       assert.deepEqual(expenseColumn.rows, [{ is_nullable: "YES" }]);
       await client.query("DELETE FROM public.edge_prop_expenses WHERE id=$1", [expenseCanary.rows[0].id]);
       await client.query("DELETE FROM public.edge_prop_firms WHERE id=$1", [expenseFirm.rows[0].id]);
+      // Weekly reviews: additive table, rating 1-10, same direct-access lockdown as daily notes.
+      const weekSecurity = await client.query(
+        `SELECT relrowsecurity, NOT EXISTS (
+           SELECT 1 FROM aclexplode(COALESCE(relacl, acldefault('r',relowner))) a
+           LEFT JOIN pg_roles r ON r.oid=a.grantee
+           WHERE a.grantee=0 OR r.rolname IN ('anon','authenticated')
+         ) AS direct_access_revoked
+         FROM pg_class WHERE oid='public.edge_week_notes'::regclass`,
+      );
+      assert.deepEqual(weekSecurity.rows, [{ relrowsecurity: true, direct_access_revoked: true }]);
+      await assert.rejects(client.query(
+        "INSERT INTO public.edge_week_notes(owner_id,week_start,rating) VALUES ('migration-week-fixture','2026-11-29',11)",
+      ), /edge_week_notes_rating_range/);
       const upgradeJournal = await client.query("SELECT count(*)::int AS n FROM drizzle.__drizzle_migrations");
       assert.equal(upgradeJournal.rows[0].n, expected);
       await client.query("DELETE FROM public.edge_trades WHERE id=$1", [tradeCanary.rows[0].id]);
