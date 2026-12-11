@@ -33,10 +33,10 @@ export function MfePerformance({ data }: { data?: MfeAnalytics }) {
         <Stat label="Avg gap" value={rFmt(m.averageGivebackR)} />
       </StatStrip>
       <div className="grid gap-5 xl:grid-cols-2 mt-5">
-        <div><h3 className="eyebrow mb-2">By market regime</h3><MfeTable rows={data!.byRegime} label="Regime" /></div>
+        <div><h3 className="eyebrow mb-2">By market direction</h3><MfeTable rows={data!.byRegime} label="Market direction" /></div>
         <div><h3 className="eyebrow mb-2">By volatility</h3><MfeTable rows={data!.byVolatility} label="Volatility" /></div>
       </div>
-      <div className="mt-5"><h3 className="eyebrow mb-2">Market regime × volatility</h3><MfeTable rows={data!.byContext} label="Context" /></div>
+      <div className="mt-5"><h3 className="eyebrow mb-2">Market direction × volatility</h3><MfeTable rows={data!.byContext} label="Context" /></div>
     </>}
     <p className="text-[11px] text-muted-foreground mt-4">Gap = MFE − realized R, averaged trade by trade. It measures retracement, not profit you could necessarily have captured. A larger gap alone does not prove you exited too early. Preset estimates and small samples limit conclusions.</p>
   </Panel>;

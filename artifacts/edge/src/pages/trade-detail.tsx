@@ -109,7 +109,7 @@ export default function TradeDetail() {
             <KV k="Quantity" v={t.quantity} /><KV k="Multiplier" v={t.multiplier} /><KV k="Asset class" v={t.assetClass} />
           </Panel>
           <Panel title="Context and behavior">
-            <KV k="Timeframe" v={[t.timeframe, t.higherTimeframe].filter(Boolean).join(" / ") || null} /><KV k="Session" v={t.session || null} /><KV k="Regime" v={t.regime || null} />
+            <KV k="Timeframe" v={[t.timeframe, t.higherTimeframe].filter(Boolean).join(" / ") || null} /><KV k="Session" v={t.session || null} /><KV k="Market direction" v={t.regime || null} />
             <KV k="Volatility" v={t.volatility ?? null} />
             <KV k="Emotion" v={t.emotion || null} /><KV k="Confidence" v={t.confidence ? `${t.confidence}/5` : null} /><KV k="Grade" v={t.grade} />
             <KV k="Followed plan" v={t.followedPlan === undefined ? null : t.followedPlan ? "Yes" : "No"} />

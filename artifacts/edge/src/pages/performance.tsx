@@ -59,15 +59,15 @@ export default function Performance() {
           </div>
           <TemporalPerformance temporal={a.temporal} bySession={a.bySession} currency={cur} />
           <div className="grid gap-4 xl:grid-cols-2">
-            <Panel title="By market regime" meta="Closed trades · current filters · results in R">
-              <GroupTable winningAverage rows={a.byRegime ?? []} currency={cur} label="Market regime" />
+            <Panel title="By market direction" meta="Closed trades · current filters · results in R">
+              <GroupTable winningAverage rows={a.byRegime ?? []} currency={cur} label="Market direction" />
             </Panel>
             <Panel title="By volatility" meta="Closed trades · current filters · results in R">
               <GroupTable winningAverage rows={a.byVolatility ?? []} currency={cur} label="Volatility" />
             </Panel>
           </div>
-          <Panel title="By Market regime + volatility" meta="Combined conditions · closed trades · current filters · results in R">
-            <GroupTable winningAverage rows={a.byRegimeVolatility ?? []} currency={cur} label="Market regime · Volatility" />
+          <Panel title="By market direction + volatility" meta="Combined conditions · closed trades · current filters · results in R">
+            <GroupTable winningAverage rows={a.byRegimeVolatility ?? []} currency={cur} label="Market direction · Volatility" />
           </Panel>
           <MfePerformance data={a.mfe} />
         </div>

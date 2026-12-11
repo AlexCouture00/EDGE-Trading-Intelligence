@@ -81,7 +81,7 @@ export default function Journal() {
             <table className="w-full text-[12.5px]">
               <thead>
                 <tr className="text-left text-muted-foreground bg-[hsl(233_24%_15%)]">
-                  {["Date", "Symbol", "Side", "Strategy", "Confluences", "MFE", "Session", "Market regime", "Volatility", "R"].map((h, i) => (
+                  {["Date", "Symbol", "Side", "Strategy", "Confluences", "MFE", "Session", "Market direction", "Volatility", "R"].map((h, i) => (
                     <th key={h} className={`font-normal px-3 py-2.5 whitespace-nowrap ${i === 0 ? "pl-4" : ""} ${h === "MFE" || h === "R" ? "text-right" : ""} ${h === "R" ? "pr-4" : ""}`}>{h}</th>
                   ))}
                 </tr>

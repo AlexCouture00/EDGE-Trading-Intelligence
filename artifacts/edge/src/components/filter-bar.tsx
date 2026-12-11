@@ -33,7 +33,7 @@ export function FilterBar({ hideRange, marketRegime }: {
       <NSelect value={filters.direction} onChange={(v) => set({ direction: v as "" | "long" | "short" })} allowNone noneLabel="Both sides" className="w-[118px]" testId="select-direction"
         options={[{ value: "long", label: "Long" }, { value: "short", label: "Short" }]} />
       {marketRegime && <NSelect value={marketRegime.value} onChange={marketRegime.onChange}
-        allowNone noneLabel="All market regimes" placeholder="Market regime" className="w-[180px]" testId="select-market-regime-filter"
+        allowNone noneLabel="All market directions" placeholder="Market direction" className="w-[180px]" testId="select-market-regime-filter"
         options={marketRegime.options.map(value => ({ value, label: value }))} />}
       <Input value={sym} onChange={(e) => setSym(e.target.value)} placeholder="Symbol" className="h-8 w-[110px] text-[12.5px] bg-card uppercase placeholder:normal-case" data-testid="input-symbol-filter" />
       {dirty && (
