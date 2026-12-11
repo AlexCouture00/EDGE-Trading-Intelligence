@@ -3,6 +3,7 @@ import type { DaySessionMetrics, GroupMetrics, TemporalAnalytics } from "@worksp
 import { Caution, GroupTable, MIN_SAMPLE, Panel } from "@/components/kit";
 import { cn } from "@/lib/utils";
 import { pf, ratio, rFmt } from "@/lib/format";
+import { byDivergenceOrder } from "@/lib/divergence";
 
 type Metric = "avg" | "total";
 const DAY_FALLBACK = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
@@ -30,7 +31,7 @@ function Heatmap({ cells, days }: { cells: DaySessionMetrics[]; days: Map<string
   const [metric, setMetric] = useState<Metric>("avg");
   const [active, setActive] = useState<string | null>(null);
 
-  const sessions = useMemo(() => Array.from(new Set(cells.map((c) => c.session))), [cells]);
+  const sessions = useMemo(() => Array.from(new Set(cells.map((c) => c.session))).sort(byDivergenceOrder), [cells]);
   const dayIds = useMemo(() => Array.from(new Set(cells.map((c) => c.dayId))).sort((a, b) => Number(a) - Number(b)), [cells]);
   const lookup = useMemo(() => new Map(cells.map((c) => [`${c.dayId}|${c.session}`, c])), [cells]);
   const max = useMemo(() => cells.reduce((m, c) => { const v = cellValue(c, metric); return v === null ? m : Math.max(m, Math.abs(v)); }, 0), [cells, metric]);
@@ -61,7 +62,7 @@ function Heatmap({ cells, days }: { cells: DaySessionMetrics[]; days: Map<string
       </div>
       <div className="overflow-x-auto -mx-5 px-5">
         <table className="border-separate border-spacing-1 text-[11.5px]" style={{ minWidth: 120 + sessions.length * 92 }}>
-          <caption className="sr-only">Day of week by recorded session, colored by {metric === "avg" ? "average winning R" : "total R"}</caption>
+          <caption className="sr-only">Day of week by recorded divergence, colored by {metric === "avg" ? "average winning R" : "total R"}</caption>
           <thead>
             <tr>
               <th className="w-24" />
@@ -123,10 +124,10 @@ export function TemporalPerformance({ temporal, bySession, currency }: { tempora
   return (
     <div className="space-y-4" data-testid="section-temporal">
       <p className="text-xs text-muted-foreground">
-        Day and hour come from each trade's entry timestamp in <span className="num text-foreground/80" data-testid="text-temporal-timezone">{tz}</span>. Sessions are the labels you recorded on the trade, not inferred from the clock. Closed trades within current filters; date-range filters still use exit time. Cells with fewer than {MIN_SAMPLE} recorded R results are flagged.
+        Day and hour come from each trade's entry timestamp in <span className="num text-foreground/80" data-testid="text-temporal-timezone">{tz}</span>. Divergence is the timeframe you recorded on the trade. Closed trades within current filters; date-range filters still use exit time. Cells with fewer than {MIN_SAMPLE} recorded R results are flagged.
       </p>
-      {excluded > 0 && <Caution><span data-testid="text-excluded-missing-entry">{excluded} closed trade{excluded === 1 ? "" : "s"} without a valid entry time {excluded === 1 ? "is" : "are"} excluded from day, hour and heatmap views (still included in session totals).</span></Caution>}
-      <Panel title="Day × session" meta={`Entry day (${tz}) by recorded session · R`}>
+      {excluded > 0 && <Caution><span data-testid="text-excluded-missing-entry">{excluded} closed trade{excluded === 1 ? "" : "s"} without a valid entry time {excluded === 1 ? "is" : "are"} excluded from day, hour and heatmap views (still included in divergence totals).</span></Caution>}
+      <Panel title="Day × divergence" meta={`Entry day (${tz}) by recorded divergence · R`}>
         <Heatmap cells={temporal.byDaySession} days={days} />
       </Panel>
       <div className="grid gap-4 xl:grid-cols-2">
@@ -137,9 +138,9 @@ export function TemporalPerformance({ temporal, bySession, currency }: { tempora
           <GroupTable winningAverage rows={hours} currency={currency} label="Hour" empty={<div className="text-sm text-muted-foreground py-6 text-center">No closed trades with a valid entry time in scope.</div>} />
         </Panel>
       </div>
-      <Panel title="By session" meta="Recorded trade session · closed trades · current filters">
-        <GroupTable winningAverage rows={bySession} currency={currency} label="Session" />
-        <p className="mt-3 text-xs text-muted-foreground">Compare trade count, win rate and R by session. Small samples are flagged; results become more meaningful as you log more trades.</p>
+      <Panel title="By divergence" meta="Recorded divergence timeframe · closed trades · current filters">
+        <GroupTable winningAverage rows={[...bySession].sort((a, b) => byDivergenceOrder(a.name, b.name))} currency={currency} label="Divergence" />
+        <p className="mt-3 text-xs text-muted-foreground">Compare trade count, win rate and R by divergence timeframe. Small samples are flagged; results become more meaningful as you log more trades.</p>
       </Panel>
     </div>
   );

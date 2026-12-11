@@ -16,6 +16,7 @@ import { Caution } from "@/components/kit";
 import { useToast } from "@/hooks/use-toast";
 import { ASSET_CLASSES, errMsg, rFmt } from "@/lib/format";
 import { cn } from "@/lib/utils";
+import { DIVERGENCES } from "@/lib/divergence";
 import { useTimezone } from "@/lib/time";
 import { useFilters } from "@/lib/filters";
 
@@ -24,7 +25,6 @@ const DEC = /^-?\d+(\.\d+)?$/;
 const TEXT = ["symbol", "timeframe", "higherTimeframe", "session", "regime", "emotion", "thesis", "entryReason", "management", "exitReason", "wentWell", "wentWrong", "lesson", "chartUrl"] as const;
 const NUMS = ["entryPrice", "exitPrice", "stopLoss", "takeProfit", "quantity", "multiplier", "initialRisk", "grossPnl"] as const;
 const FEES = ["commission", "funding", "slippage"] as const;
-const SESSIONS = ["Asia", "London", "New York", "London/NY overlap"];
 const REGIMES = ["Trend Following", "Counter Trend", "Ranging"];
 const VOLATILITIES = ["High", "Medium", "Low"];
 const MFE_PRESETS = ["0.25", "0.5", "1", "1.5", "2", "3", "4", "5", "7", "10"];
@@ -324,10 +324,10 @@ export function TradeEditor({ initial }: { initial?: Trade }) {
           <div className="grid gap-4 grid-cols-2 md:grid-cols-4">
             <Field label="Execution TF"><Input value={f.timeframe} onChange={(e) => set("timeframe", e.target.value)} placeholder="H1" className={inp} data-testid="input-timeframe" /></Field>
             <Field label="Higher TF"><Input value={f.higherTimeframe} onChange={(e) => set("higherTimeframe", e.target.value)} placeholder="D1" className={inp} data-testid="input-htf" /></Field>
-            <Field label="Session"><NSelect value={f.session} onChange={(v) => set("session", v)} options={[
-              ...SESSIONS.map((value) => ({ value, label: value })),
-              ...(initial?.session && !SESSIONS.includes(initial.session) ? [{ value: initial.session, label: `${initial.session} (saved session)`, disabled: true }] : []),
-            ]} placeholder="Choose session" allowNone noneLabel="Not recorded" className={inp} testId="input-session" /></Field>
+            <Field label="Divergence"><NSelect value={f.session} onChange={(v) => set("session", v)} options={[
+              ...DIVERGENCES.map((value) => ({ value, label: value })),
+              ...(initial?.session && !(DIVERGENCES as readonly string[]).includes(initial.session) ? [{ value: initial.session, label: `${initial.session} (saved value)`, disabled: true }] : []),
+            ]} placeholder="Choose divergence" allowNone noneLabel="Not recorded" className={inp} testId="input-session" /></Field>
             <Field label="Market direction"><NSelect value={f.regime} onChange={v => set("regime", v)} options={[
               ...REGIMES.map(value => ({ value, label: value })),
               ...(initial?.regime && !REGIMES.includes(initial.regime) ? [{ value: initial.regime, label: `${initial.regime} (saved direction)`, disabled: true }] : []),
