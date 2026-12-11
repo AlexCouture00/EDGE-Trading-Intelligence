@@ -328,10 +328,10 @@ export function TradeEditor({ initial }: { initial?: Trade }) {
               ...SESSIONS.map((value) => ({ value, label: value })),
               ...(initial?.session && !SESSIONS.includes(initial.session) ? [{ value: initial.session, label: `${initial.session} (saved session)`, disabled: true }] : []),
             ]} placeholder="Choose session" allowNone noneLabel="Not recorded" className={inp} testId="input-session" /></Field>
-            <Field label="Market regime"><NSelect value={f.regime} onChange={v => set("regime", v)} options={[
+            <Field label="Market direction"><NSelect value={f.regime} onChange={v => set("regime", v)} options={[
               ...REGIMES.map(value => ({ value, label: value })),
-              ...(initial?.regime && !REGIMES.includes(initial.regime) ? [{ value: initial.regime, label: `${initial.regime} (saved regime)`, disabled: true }] : []),
-            ]} placeholder="Choose market regime" allowNone noneLabel="Not recorded" className={inp} testId="input-regime" /></Field>
+              ...(initial?.regime && !REGIMES.includes(initial.regime) ? [{ value: initial.regime, label: `${initial.regime} (saved direction)`, disabled: true }] : []),
+            ]} placeholder="Choose market direction" allowNone noneLabel="Not recorded" className={inp} testId="input-regime" /></Field>
             <Field label="Volatility"><NSelect value={f.volatility} onChange={v => set("volatility", v)}
               options={VOLATILITIES.map(value => ({ value, label: value }))} placeholder="Choose volatility"
               allowNone noneLabel="Not recorded" className={inp} testId="input-volatility" /></Field>
